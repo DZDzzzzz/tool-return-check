@@ -234,16 +234,19 @@ function summarize(predictions) {
   if (left.label === expected[1] && right.label === expected[0]) {
     return ["两件工具放反", "请交换 A 格的螺丝刀与 B 格的剪刀。", "warn"];
   }
-  const instructions = predictions.flatMap(({ label }, index) => {
-    if (label !== "空格") return [];
-    const otherIndex = 1 - index;
-    if (predictions[otherIndex].label === expected[index]) {
-      return ["将 " + slotIds[otherIndex] + " 格的" + expected[index] + "移到 " + slotIds[index] + " 格"];
-    }
-    return [slotIds[index] + " 格为空，请核对" + expected[index] + "是否已归还"];
+  const detected = predictions.map(({ label }) => label);
+  const moves = expected.flatMap((tool, index) => {
+    const actualIndex = detected.indexOf(tool);
+    if (actualIndex < 0 || actualIndex === index) return [];
+    return ["将 " + slotIds[actualIndex] + " 格的" + tool + "移到 " + slotIds[index] + " 格"];
   });
-  if (instructions.length) {
-    return ["存在空格", instructions.join("。") + "。", "bad"];
+  const missing = expected.flatMap((tool, index) => {
+    if (detected.includes(tool)) return [];
+    const emptySlot = detected[index] === "空格" ? slotIds[index] + " 格为空，" : "";
+    return [emptySlot + tool + "未在收纳板上识别到"];
+  });
+  if (missing.length) {
+    return ["存在空格", [...moves, ...missing].join("。") + "。", "bad"];
   }
   return ["位置有误", "请按 A 格剪刀、B 格螺丝刀的标准位置归还。", "warn"];
 }
