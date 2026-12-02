@@ -1,0 +1,33 @@
+{
+  "labels": [
+    "剪刀",
+    "螺丝刀",
+    "绝缘胶带",
+    "短直尺",
+    "空格"
+  ],
+  "imageSize": 224,
+  "seed": 204,
+  "grayscale": false,
+  "trainingSamples": 160,
+  "originalCounts": {
+    "剪刀": {
+      "generated-board": 4,
+      "two-grid": 12
+    },
+    "螺丝刀": {
+      "generated-board": 4,
+      "two-grid": 12
+    },
+    "绝缘胶带": {
+      "generated-board": 6
+    },
+    "短直尺": {
+      "generated-board": 6
+    },
+    "空格": {
+      "generated-board": 4,
+      "two-grid": 12
+    }
+  }
+}

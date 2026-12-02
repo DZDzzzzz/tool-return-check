@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121816">
+  <title>归位了吗？ · 实验工具核验</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./vendor/tf.min.js"></script>
+  <script defer src="./app.js"></script>
+  <link rel="stylesheet" href="./four.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span> 实验工具核验</div>
+      <a class="mode-link" href="./">切换至四格版</a>
+      <span class="model-status" id="model-status" data-tone="idle" role="status">加载识别模型</span>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">归位了吗？ · 两格原型</h1>
+      <p>上传收纳板照片，检查工具是否放在对应的格子里。</p>
+    </section>
+    <div class="workspace">
+      <section class="panel photo-panel" aria-labelledby="photo-title">
+        <div class="panel-heading">
+          <div>
+            <h2 id="photo-title">收纳板照片</h2>
+            <p id="photo-kind">准备示例照片</p>
+          </div>
+          <button class="button secondary" id="upload" type="button">上传照片</button>
+          <input type="file" id="photo-file" accept="image/*" hidden>
+        </div>
+        <div class="viewer" id="viewer" aria-busy="true">
+          <p class="placeholder" id="placeholder">载入照片后，可调整框线进行核验。</p>
+          <div class="photo-frame" id="photo-frame" hidden>
+            <img id="photo" alt="" draggable="false">
+            <div class="crop" id="crop">
+              <div class="slot-overlay slot-a" id="overlay-a" data-tone="idle"><span>A</span></div>
+              <div class="slot-overlay slot-b" id="overlay-b" data-tone="idle"><span>B</span></div>
+              <button type="button" class="handle corner nw" data-handle="nw" aria-label="调整框线左上角"></button>
+              <button type="button" class="handle corner ne" data-handle="ne" aria-label="调整框线右上角"></button>
+              <button type="button" class="handle corner sw" data-handle="sw" aria-label="调整框线左下角"></button>
+              <button type="button" class="handle corner se" data-handle="se" aria-label="调整框线右下角"></button>
+              <button type="button" class="handle divider" data-handle="split" aria-label="调整左右分隔线"><span aria-hidden="true"></span></button>
+            </div>
+          </div>
+        </div>
+        <div class="photo-footer">
+          <p id="photo-help">拖动四角贴合白纸，拖动中线对齐分隔线。</p>
+          <button class="button text-button" id="reset" type="button" disabled>重置框线</button>
+        </div>
+        <p class="photo-error" id="photo-error" role="alert" hidden></p>
+      </section>
+      <section class="panel result-panel" aria-labelledby="result-title">
+        <div class="panel-heading">
+          <h2 id="result-title">核验结果</h2>
+        </div>
+        <div class="result-body" id="result-body" aria-live="polite">
+          <div class="summary" id="summary" data-tone="idle">
+            <div class="summary-label" id="summary-label">等待核验</div>
+            <p id="summary-detail">载入照片后，即可检查左右两格。</p>
+          </div>
+          <div class="slot-result" id="result-a" data-tone="idle">
+            <span class="slot-letter">A</span>
+            <div class="slot-info"><h3>剪刀位置</h3><p>等待识别</p></div>
+            <span class="slot-status">待核验</span>
+          </div>
+          <div class="slot-result" id="result-b" data-tone="idle">
+            <span class="slot-letter">B</span>
+            <div class="slot-info"><h3>螺丝刀位置</h3><p>等待识别</p></div>
+            <span class="slot-status">待核验</span>
+          </div>
+        </div>
+        <div class="result-actions">
+          <button type="button" class="button primary" id="verify" disabled>核验工具</button>
+          <p>照片在当前浏览器中处理。</p>
+        </div>
+      </section>
+    </div>
+    <section class="example-section" aria-labelledby="examples-title">
+      <div class="example-heading"><h2 id="examples-title">试用示例</h2><p>AI 生成图片</p></div>
+      <div class="examples">
+        <button type="button" class="example" data-example="normal" aria-pressed="false">
+          <img src="./examples/normal.png" alt="" loading="lazy">
+          <span>全部归位</span>
+        </button>
+        <button type="button" class="example" data-example="swap" aria-pressed="false">
+          <img src="./examples/swap.png" alt="" loading="lazy">
+          <span>两件互换</span>
+        </button>
+        <button type="button" class="example" data-example="missing" aria-pressed="false">
+          <img src="./examples/missing.png" alt="" loading="lazy">
+          <span>缺少一件</span>
+        </button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

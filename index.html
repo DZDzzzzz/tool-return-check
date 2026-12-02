@@ -7,19 +7,23 @@
   <title>归位了吗？ · 实验工具核验</title>
   <link rel="stylesheet" href="./styles.css">
   <script defer src="./vendor/tf.min.js"></script>
-  <script defer src="./app.js"></script>
+  <link rel="stylesheet" href="./four.css">
+  <script defer src="./examples-four/layouts.js"></script>
+  <script defer src="./four-rules.js"></script>
+  <script defer src="./four.js"></script>
 </head>
-<body>
+<body class="four-grid">
   <header class="topbar">
     <div class="shell topbar-inner">
       <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span> 实验工具核验</div>
+      <a class="mode-link" href="./two.html">查看两格原型</a>
       <span class="model-status" id="model-status" data-tone="idle" role="status">加载识别模型</span>
     </div>
   </header>
   <main class="shell">
     <section class="intro" aria-labelledby="page-title">
       <h1 id="page-title">归位了吗？</h1>
-      <p>上传收纳板照片，检查工具是否放在对应的格子里。</p>
+      <p>上传四格收纳板照片，检查剪刀、螺丝刀、绝缘胶带和短直尺是否放回指定位置。</p>
     </section>
     <div class="workspace">
       <section class="panel photo-panel" aria-labelledby="photo-title">
@@ -38,16 +42,19 @@
             <div class="crop" id="crop">
               <div class="slot-overlay slot-a" id="overlay-a" data-tone="idle"><span>A</span></div>
               <div class="slot-overlay slot-b" id="overlay-b" data-tone="idle"><span>B</span></div>
+              <div class="slot-overlay slot-c" id="overlay-c" data-tone="idle"><span>C</span></div>
+              <div class="slot-overlay slot-d" id="overlay-d" data-tone="idle"><span>D</span></div>
               <button type="button" class="handle corner nw" data-handle="nw" aria-label="调整框线左上角"></button>
               <button type="button" class="handle corner ne" data-handle="ne" aria-label="调整框线右上角"></button>
               <button type="button" class="handle corner sw" data-handle="sw" aria-label="调整框线左下角"></button>
               <button type="button" class="handle corner se" data-handle="se" aria-label="调整框线右下角"></button>
-              <button type="button" class="handle divider" data-handle="split" aria-label="调整左右分隔线"><span aria-hidden="true"></span></button>
+              <button type="button" class="handle divider" data-handle="split" aria-label="调整左右分隔线"></button>
+              <button type="button" class="handle row-divider" data-handle="row" aria-label="调整上下分隔线"></button>
             </div>
           </div>
         </div>
         <div class="photo-footer">
-          <p id="photo-help">拖动四角贴合白纸，拖动中线对齐分隔线。</p>
+          <p id="photo-help">拖动角点贴合纸边，再用两个中线把手对齐分隔线。</p>
           <button class="button text-button" id="reset" type="button" disabled>重置框线</button>
         </div>
         <p class="photo-error" id="photo-error" role="alert" hidden></p>
@@ -59,7 +66,7 @@
         <div class="result-body" id="result-body" aria-live="polite">
           <div class="summary" id="summary" data-tone="idle">
             <div class="summary-label" id="summary-label">等待核验</div>
-            <p id="summary-detail">载入照片后，即可检查左右两格。</p>
+            <p id="summary-detail">载入照片后，即可检查四个格子。</p>
           </div>
           <div class="slot-result" id="result-a" data-tone="idle">
             <span class="slot-letter">A</span>
@@ -71,6 +78,16 @@
             <div class="slot-info"><h3>螺丝刀位置</h3><p>等待识别</p></div>
             <span class="slot-status">待核验</span>
           </div>
+          <div class="slot-result" id="result-c" data-tone="idle">
+            <span class="slot-letter">C</span>
+            <div class="slot-info"><h3>绝缘胶带位置</h3><p>等待识别</p></div>
+            <span class="slot-status">待核验</span>
+          </div>
+          <div class="slot-result" id="result-d" data-tone="idle">
+            <span class="slot-letter">D</span>
+            <div class="slot-info"><h3>短直尺位置</h3><p>等待识别</p></div>
+            <span class="slot-status">待核验</span>
+          </div>
         </div>
         <div class="result-actions">
           <button type="button" class="button primary" id="verify" disabled>核验工具</button>
@@ -79,19 +96,27 @@
       </section>
     </div>
     <section class="example-section" aria-labelledby="examples-title">
-      <div class="example-heading"><h2 id="examples-title">试用示例</h2><p>AI 生成图片</p></div>
+      <div class="example-heading"><h2 id="examples-title">试用示例</h2><p>AI 生成演示图</p></div>
       <div class="examples">
         <button type="button" class="example" data-example="normal" aria-pressed="false">
-          <img src="./examples/normal.png" alt="" loading="lazy">
+          <img src="./examples-four/normal.png" alt="" loading="lazy">
           <span>全部归位</span>
         </button>
         <button type="button" class="example" data-example="swap" aria-pressed="false">
-          <img src="./examples/swap.png" alt="" loading="lazy">
+          <img src="./examples-four/swap.png" alt="" loading="lazy">
           <span>两件互换</span>
         </button>
         <button type="button" class="example" data-example="missing" aria-pressed="false">
-          <img src="./examples/missing.png" alt="" loading="lazy">
+          <img src="./examples-four/missing.png" alt="" loading="lazy">
           <span>缺少一件</span>
+        </button>
+        <button type="button" class="example" data-example="mixed" aria-pressed="false">
+          <img src="./examples-four/mixed.png" alt="" loading="lazy">
+          <span>错放与缺件</span>
+        </button>
+        <button type="button" class="example" data-example="multi" aria-pressed="false">
+          <img src="./examples-four/multi.png" alt="" loading="lazy">
+          <span>多处错放</span>
         </button>
       </div>
     </section>
