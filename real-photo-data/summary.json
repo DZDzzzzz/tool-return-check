@@ -1,0 +1,126 @@
+{
+  "source": "公开真实物体单图，按贡献者划分；单物品照片测试",
+  "classes": 14,
+  "train": 85,
+  "test": {
+    "n": 37,
+    "top1": 22,
+    "acceptedCorrect": 10,
+    "acceptedIncorrect": 2,
+    "review": 25
+  },
+  "byClass": {
+    "剪刀": {
+      "train": 5,
+      "n": 3,
+      "top1": 3,
+      "acceptedCorrect": 1,
+      "acceptedIncorrect": 0,
+      "review": 2
+    },
+    "螺丝刀": {
+      "train": 6,
+      "n": 3,
+      "top1": 2,
+      "acceptedCorrect": 0,
+      "acceptedIncorrect": 0,
+      "review": 3
+    },
+    "橡皮": {
+      "train": 4,
+      "n": 2,
+      "top1": 0,
+      "acceptedCorrect": 0,
+      "acceptedIncorrect": 0,
+      "review": 2
+    },
+    "卷尺": {
+      "train": 4,
+      "n": 2,
+      "top1": 0,
+      "acceptedCorrect": 0,
+      "acceptedIncorrect": 0,
+      "review": 2
+    },
+    "固体胶": {
+      "train": 4,
+      "n": 2,
+      "top1": 2,
+      "acceptedCorrect": 1,
+      "acceptedIncorrect": 0,
+      "review": 1
+    },
+    "长尾夹": {
+      "train": 4,
+      "n": 2,
+      "top1": 1,
+      "acceptedCorrect": 1,
+      "acceptedIncorrect": 0,
+      "review": 1
+    },
+    "订书机": {
+      "train": 5,
+      "n": 3,
+      "top1": 2,
+      "acceptedCorrect": 1,
+      "acceptedIncorrect": 0,
+      "review": 2
+    },
+    "网线": {
+      "train": 4,
+      "n": 3,
+      "top1": 0,
+      "acceptedCorrect": 0,
+      "acceptedIncorrect": 0,
+      "review": 3
+    },
+    "短直尺": {
+      "train": 4,
+      "n": 3,
+      "top1": 2,
+      "acceptedCorrect": 0,
+      "acceptedIncorrect": 0,
+      "review": 3
+    },
+    "手电筒": {
+      "train": 4,
+      "n": 2,
+      "top1": 1,
+      "acceptedCorrect": 0,
+      "acceptedIncorrect": 1,
+      "review": 1
+    },
+    "鼠标": {
+      "train": 19,
+      "n": 3,
+      "top1": 3,
+      "acceptedCorrect": 3,
+      "acceptedIncorrect": 0,
+      "review": 0
+    },
+    "骰子": {
+      "train": 12,
+      "n": 3,
+      "top1": 3,
+      "acceptedCorrect": 1,
+      "acceptedIncorrect": 0,
+      "review": 2
+    },
+    "耳机": {
+      "train": 5,
+      "n": 3,
+      "top1": 2,
+      "acceptedCorrect": 2,
+      "acceptedIncorrect": 0,
+      "review": 1
+    },
+    "钢笔": {
+      "train": 5,
+      "n": 3,
+      "top1": 1,
+      "acceptedCorrect": 0,
+      "acceptedIncorrect": 1,
+      "review": 2
+    }
+  }
+}

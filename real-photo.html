@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121816">
+  <title>归位了吗？ · 公开照片识别</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./four.css">
+  <script defer src="./vendor/tf.min.js"></script>
+  <script defer src="./item-matcher.js"></script>
+  <script defer src="./real-photo-model.js"></script>
+  <script defer src="./real-photo.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>实验工具核验</div>
+      <a class="mode-link" href="./custom.html">返回物品库</a>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">公开照片识别</h1>
+      <p>上传一张单物品照片，使用公开实拍照片训练的模型识别。</p>
+    </section>
+    <div class="workspace">
+      <section class="panel photo-panel" aria-labelledby="photo-title">
+        <div class="panel-heading">
+          <h2 id="photo-title">待识别照片</h2>
+          <button type="button" class="button secondary" id="upload">选择图片</button>
+          <input type="file" id="photo-file" accept="image/*" hidden>
+        </div>
+        <div class="viewer">
+          <p class="placeholder" id="placeholder">请将单件物品拍清楚，并让物品占据画面主要区域。</p>
+          <div class="photo-frame" id="photo-frame" hidden>
+            <img id="photo" alt="上传的待识别物品" draggable="false">
+          </div>
+        </div>
+        <div class="photo-footer"><p>照片在当前浏览器中处理。</p></div>
+      </section>
+      <section class="panel result-panel" aria-labelledby="result-title">
+        <div class="panel-heading"><h2 id="result-title">识别结果</h2></div>
+        <div class="result-body">
+          <div class="summary" id="result" data-tone="idle" role="status">
+            <div class="summary-label" id="result-label">等待上传</div>
+            <p id="result-detail">从支持的类别中识别，模型把握较低时提示复核。</p>
+          </div>
+          <div class="summary"><p id="trained-labels">正在读取训练类别…</p></div>
+          <div class="summary">
+            <div class="summary-label">独立照片测试</div>
+            <p id="test-summary">正在读取测试记录…</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

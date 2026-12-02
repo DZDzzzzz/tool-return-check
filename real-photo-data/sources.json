@@ -1,0 +1,1638 @@
+[
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "剪刀",
+    "id": 44704958,
+    "author": "Crisco 1492",
+    "title": "Pair of scissors with black handle, 2015-06-07.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pair_of_scissors_with_black_handle,_2015-06-07.jpg",
+    "split": "train"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "剪刀",
+    "id": 11801166,
+    "author": "ZooFari",
+    "title": "Small pair of blue scissors.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Small_pair_of_blue_scissors.jpg",
+    "split": "train"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "剪刀",
+    "id": 52818721,
+    "author": "Lucasbosch",
+    "title": "Lerche 4007 scissors.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lerche_4007_scissors.jpg",
+    "split": "test"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "剪刀",
+    "id": 11918193,
+    "author": "Evan-Amos",
+    "title": "Kitchen-Scissors.jpg",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Kitchen-Scissors.jpg",
+    "split": "test"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "剪刀",
+    "id": 24950848,
+    "author": "Clément Bucco-Lechat",
+    "title": "Embroidering scissors.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Embroidering_scissors.jpg",
+    "split": "train"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "剪刀",
+    "id": 6317163,
+    "author": "n.raveender",
+    "title": "Scissors - PD.jpg",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Scissors_-_PD.jpg",
+    "split": "test"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "剪刀",
+    "id": 79752202,
+    "author": "Jubair1985",
+    "title": "Stainless Steel Scissors.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Stainless_Steel_Scissors.jpg",
+    "split": "train"
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "剪刀",
+    "id": "oid-310192cb7c99bd11",
+    "author": "Amnesty International Toronto Organization",
+    "title": "Have a Heart",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/amnestyinternationaltoronto/12555425074",
+    "split": "train",
+    "bbox": [
+      0.19526628,
+      0.71145374,
+      0.714497,
+      0.90088105
+    ]
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "螺丝刀",
+    "id": 113157375,
+    "author": "August Geyler",
+    "title": "Screwdriver test light.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Screwdriver_test_light.jpg",
+    "split": "train"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "螺丝刀",
+    "id": 93068367,
+    "author": "Dmitry G",
+    "title": "Screwdriver test light wiha 255-11.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Screwdriver_test_light_wiha_255-11.JPG",
+    "split": "train"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "螺丝刀",
+    "id": 65946918,
+    "author": "Jiří Sedláček",
+    "title": "Bit screwdriver.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bit_screwdriver.jpg",
+    "split": "test"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "螺丝刀",
+    "id": 57936144,
+    "author": "Klara Krieg",
+    "title": "The Ratcheting Screwdriver.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Ratcheting_Screwdriver.jpg",
+    "split": "test"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "螺丝刀",
+    "id": 203061090,
+    "author": "R. Henrik Nilsson",
+    "title": "Late 20th century Witte 85903 7 x 125 mm slotted screwdriver chrome vanadium West Germany view 2.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Late_20th_century_Witte_85903_7_x_125_mm_slotted_screwdriver_chrome_vanadium_West_Germany_view_2.jpg",
+    "split": "train"
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "螺丝刀",
+    "id": "oid-7f79ec8b2e5b0181",
+    "author": "ecos systems",
+    "title": "ID-Stecker_plus",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/ecossystems/7447118554",
+    "split": "train",
+    "bbox": [
+      0.078461535,
+      0.07838983,
+      0.92923075,
+      0.86440676
+    ]
+  },
+  {
+    "dataset": "Flickr（Openverse 索引）",
+    "label": "螺丝刀",
+    "id": "flickr-8559735387",
+    "author": "HomeSpot HQ",
+    "title": "Various Screwdrivers",
+    "license": "BY",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/86639298@N02/8559735387",
+    "split": "test"
+  },
+  {
+    "dataset": "Flickr（Openverse 索引）",
+    "label": "螺丝刀",
+    "id": "flickr-237409211",
+    "author": "joelogon",
+    "title": "My Keychain",
+    "license": "BY-SA",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://www.flickr.com/photos/87957708@N00/237409211",
+    "split": "train"
+  },
+  {
+    "dataset": "Flickr（Openverse 索引）",
+    "label": "螺丝刀",
+    "id": "flickr-857523306",
+    "author": "The Marmot",
+    "title": "Screwdrivers",
+    "license": "BY",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/38142119@N00/857523306",
+    "split": "train"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "橡皮",
+    "id": 15505266,
+    "author": "ZooFari",
+    "title": "Pink Pearl eraser.jpg",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Pink_Pearl_eraser.jpg",
+    "split": "train"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "橡皮",
+    "id": 58389102,
+    "author": "Nux-vomica 1007",
+    "title": "Radar eraser 02.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Radar_eraser_02.jpg",
+    "split": "test"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "橡皮",
+    "id": 24166950,
+    "author": "Weiq ( talk )",
+    "title": "Electric eraser.jpg",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Electric_eraser.jpg",
+    "split": "train"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "橡皮",
+    "id": 160322031,
+    "author": "Liji Jinaraj from San Francisco, USA",
+    "title": "Eraser (2809542009).jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Eraser_(2809542009).jpg",
+    "split": "train"
+  },
+  {
+    "dataset": "Flickr（Openverse 索引）",
+    "label": "橡皮",
+    "id": "flickr-8659387592",
+    "author": "eivindteig",
+    "title": "Pencil Eraser Macro Image",
+    "license": "BY",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/33287168@N02/8659387592",
+    "split": "test"
+  },
+  {
+    "dataset": "Flickr（Openverse 索引）",
+    "label": "橡皮",
+    "id": "flickr-6036239199",
+    "author": "ljguitar",
+    "title": "5mm pencil eraser",
+    "license": "BY",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/75218757@N00/6036239199",
+    "split": "train"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "卷尺",
+    "id": 137396628,
+    "author": "多多123",
+    "title": "B&Q Tape Measure.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:B%26Q_Tape_Measure.jpg",
+    "split": "test"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "卷尺",
+    "id": 34777848,
+    "author": "Junkyardsparkle",
+    "title": "Lufkin Universal 50 ft tape measure.jpg",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Lufkin_Universal_50_ft_tape_measure.jpg",
+    "split": "train"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "卷尺",
+    "id": 24950850,
+    "author": "Clément Bucco-Lechat",
+    "title": "Blue tape measure.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blue_tape_measure.jpg",
+    "split": "train"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "卷尺",
+    "id": 162891386,
+    "author": "Tool Dude8mm",
+    "title": "Tape Measure Tailor Tape Measure 387277 Edited 2020 (49917401241).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tape_Measure_Tailor_Tape_Measure_387277_Edited_2020_(49917401241).jpg",
+    "split": "test"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "卷尺",
+    "id": 61615537,
+    "author": "Klein Tools",
+    "title": "Tape Measure 25' Klein Tools.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tape_Measure_25%27_Klein_Tools.jpg",
+    "split": "train"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "卷尺",
+    "id": 38382872,
+    "author": "Emilian Robert Vicol from Com. Balanesti, Romania",
+    "title": "Power-Tape-Measure 13331-480x360 (4904403417).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Power-Tape-Measure_13331-480x360_(4904403417).jpg",
+    "split": "train"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "固体胶",
+    "id": 93241545,
+    "author": "Nalinc3",
+    "title": "FABER-CASTELL glue stick.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:FABER-CASTELL_glue_stick.jpg",
+    "split": "test"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "固体胶",
+    "id": 12658689,
+    "author": "Mk2010",
+    "title": "Elmer's Office Glue Stick.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Elmer%27s_Office_Glue_Stick.JPG",
+    "split": "train"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "固体胶",
+    "id": 184394743,
+    "author": "JustKronos",
+    "title": "Glue Stick.jpg",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Glue_Stick.jpg",
+    "split": "test"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "固体胶",
+    "id": 18440633,
+    "author": "DS Kores",
+    "title": "Kores Neon glue stick.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kores_Neon_glue_stick.jpg",
+    "split": "train"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "固体胶",
+    "id": 155931992,
+    "author": "Benno Lang",
+    "title": "Glue stick (46244472364).jpg",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Glue_stick_(46244472364).jpg",
+    "split": "train"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "固体胶",
+    "id": 12658875,
+    "author": "Mk2010",
+    "title": "Elmer's Office Glue Stick in action.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Elmer%27s_Office_Glue_Stick_in_action.JPG",
+    "split": "train"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "长尾夹",
+    "id": 11363937,
+    "author": "Prosavage2600 at English Wikipedia",
+    "title": "Binder clip.JPG",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Binder_clip.JPG",
+    "split": "test"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "长尾夹",
+    "id": 1702977,
+    "author": "No machine-readable author provided. HenryLi assumed (based on copyright claims).",
+    "title": "Small binder clip.jpg",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Small_binder_clip.jpg",
+    "split": "train"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "长尾夹",
+    "id": 162711442,
+    "author": "smartel",
+    "title": "Binder clip (3767489926).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Binder_clip_(3767489926).jpg",
+    "split": "train"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "长尾夹",
+    "id": 114758343,
+    "author": "goblinbox_(queen_of_ad_hoc_bento)",
+    "title": "Binder clip (32267518724).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Binder_clip_(32267518724).jpg",
+    "split": "train"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "长尾夹",
+    "id": 114757704,
+    "author": "Rich Sipe",
+    "title": "IPhone Binder Clip Stand 2.0 (3048884602).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:IPhone_Binder_Clip_Stand_2.0_(3048884602).jpg",
+    "split": "test"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "长尾夹",
+    "id": 5188957,
+    "author": "Zephyris at English Wikipedia",
+    "title": "Binder Clip.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Binder_Clip.jpg",
+    "split": "train"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "订书机",
+    "id": 11334176,
+    "author": "Evan-amos",
+    "title": "Swingline-stapler.jpg",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Swingline-stapler.jpg",
+    "split": "test"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "订书机",
+    "id": 86695770,
+    "author": "Tbatb",
+    "title": "A KOKUYO Stapler.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:A_KOKUYO_Stapler.jpg",
+    "split": "test"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "订书机",
+    "id": 146779701,
+    "author": "DifrancoBarnes",
+    "title": "Black Stapler 2024.jpg",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Black_Stapler_2024.jpg",
+    "split": "train"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "订书机",
+    "id": 95407040,
+    "author": "Wiki Farazi",
+    "title": "Imej Dawai Kokot atau Ubat Stapler 01.jpg",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Imej_Dawai_Kokot_atau_Ubat_Stapler_01.jpg",
+    "split": "train"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "订书机",
+    "id": 163765237,
+    "author": "Cubicle Sherpa",
+    "title": "Stapler on office desk 2 (9449764074).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Stapler_on_office_desk_2_(9449764074).jpg",
+    "split": "train"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "订书机",
+    "id": 69202345,
+    "author": "Stacatto",
+    "title": "Sizes stapler can operate.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sizes_stapler_can_operate.jpg",
+    "split": "train"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "订书机",
+    "id": 148662771,
+    "author": "Brett Jordan",
+    "title": "Stapler (48008158537).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Stapler_(48008158537).jpg",
+    "split": "train"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "订书机",
+    "id": 148663286,
+    "author": "James Bowe",
+    "title": "Stapler (4761466019).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Stapler_(4761466019).jpg",
+    "split": "test"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "网线",
+    "id": 9908333,
+    "author": "Khairil Yusof from Malaysia",
+    "title": "RJ45 Ethernet Cable.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:RJ45_Ethernet_Cable.jpg",
+    "split": "train"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "网线",
+    "id": 2148259,
+    "author": "The original uploader was Mozzerati at English Wikipedia .",
+    "title": "UTP ethernet cable 8pin modular jack endings.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:UTP_ethernet_cable_8pin_modular_jack_endings.jpg",
+    "split": "test"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "网线",
+    "id": 152852352,
+    "author": "Raimond Spekking",
+    "title": "CAT8 Ethernet Cable-0319.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:CAT8_Ethernet_Cable-0319.jpg",
+    "split": "train"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "网线",
+    "id": 42860262,
+    "author": "Salvador alc",
+    "title": "Ethernet cable. SAM 2.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ethernet_cable._SAM_2.jpg",
+    "split": "train"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "网线",
+    "id": 20788978,
+    "author": "Dmitry \"EthernetCable\" Bulatović",
+    "title": "Ethernet cable closeup.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ethernet_cable_closeup.JPG",
+    "split": "test"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "网线",
+    "id": 193820352,
+    "author": "Jakub T. Jankiewicz",
+    "title": "Coiled-up Ethernet cable.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Coiled-up_Ethernet_cable.jpg",
+    "split": "test"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "网线",
+    "id": 42860263,
+    "author": "Salvador alc",
+    "title": "Ethernet cable. SAM.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ethernet_cable._SAM.jpg",
+    "split": "train"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "短直尺",
+    "id": 146506587,
+    "author": "Corn cheese",
+    "title": "Plastic ruler.jpg",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Plastic_ruler.jpg",
+    "split": "test"
+  },
+  {
+    "dataset": "Wikimedia Commons",
+    "label": "短直尺",
+    "id": 82911565,
+    "author": "Solomon203",
+    "title": "ROCN 146 Flotilla plastic ruler 20190928.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:ROCN_146_Flotilla_plastic_ruler_20190928.jpg",
+    "split": "train"
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "短直尺",
+    "id": "oid-15e6f601b125997e",
+    "author": "signal mirror",
+    "title": "Portuguese Heliograph Type 938 C Top 3",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/signalmirror/8222357765",
+    "split": "test",
+    "bbox": [
+      0.32522798,
+      0.036480688,
+      0.86778116,
+      0.12446352
+    ]
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "短直尺",
+    "id": "oid-205cb20eb40c4e57",
+    "author": "Rosmarie Voegtli",
+    "title": "6cm",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/rvoegtli/4834654539",
+    "split": "train",
+    "bbox": [
+      0.3390625,
+      0.0,
+      0.575,
+      0.9604167
+    ]
+  },
+  {
+    "dataset": "Flickr（Openverse 索引）",
+    "label": "短直尺",
+    "id": "flickr-31068765961",
+    "author": "educators.co.uk",
+    "title": "Plastic Rulers on a School Desk - Creative Commons Attribution Only",
+    "license": "BY",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/145029563@N04/31068765961",
+    "split": "train"
+  },
+  {
+    "dataset": "Flickr（Openverse 索引）",
+    "label": "短直尺",
+    "id": "flickr-8587330163",
+    "author": "theilr",
+    "title": "Why was six afraid of seven?",
+    "license": "BY-SA",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://www.flickr.com/photos/90863480@N00/8587330163",
+    "split": "test"
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "短直尺",
+    "id": "oid-db7e7607734d294a",
+    "author": "Travis Wise",
+    "title": "Ruler",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/photographingtravis/20794905512",
+    "split": "train",
+    "bbox": [
+      0.0390625,
+      0.08541667,
+      0.9875,
+      0.9166667
+    ]
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "手电筒",
+    "id": "oid-279556606656ca95",
+    "author": "luck_s",
+    "title": "Haiku hinderer",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/lucks/10791930206",
+    "split": "test",
+    "bbox": [
+      0.38125,
+      0.7270833,
+      0.8265625,
+      0.8958333
+    ]
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "手电筒",
+    "id": "oid-2914a357e04fdc8f",
+    "author": "Cezary Borysiuk",
+    "title": "Flashlight",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/cezaryborysiuk/4497211501",
+    "split": "test",
+    "bbox": [
+      0.10176991,
+      0.006637168,
+      0.85103244,
+      0.99115044
+    ]
+  },
+  {
+    "dataset": "Flickr（Openverse 索引）",
+    "label": "手电筒",
+    "id": "flickr-4079994170",
+    "author": "LoialOtter",
+    "title": "steampunk flashlight 1",
+    "license": "BY",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/35079383@N06/4079994170",
+    "split": "train"
+  },
+  {
+    "dataset": "Flickr（Openverse 索引）",
+    "label": "手电筒",
+    "id": "flickr-4277166645",
+    "author": "davedehetre",
+    "title": "flashlight",
+    "license": "BY",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/22433418@N04/4277166645",
+    "split": "train"
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "手电筒",
+    "id": "oid-91c5e0d7bbf20fa4",
+    "author": "twintiger007",
+    "title": "Survival capsules",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/51792270@N03/17405415751",
+    "split": "train",
+    "bbox": [
+      0.2906137,
+      0.14801444,
+      0.45306858,
+      0.9422383
+    ]
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "手电筒",
+    "id": "oid-cfd0c9a8638d71ef",
+    "author": "Phil Campbell",
+    "title": "part of the kit arrived #yay",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/clanlife/8360499143",
+    "split": "train",
+    "bbox": [
+      0.06859206,
+      0.17870036,
+      0.9765343,
+      0.77978337
+    ]
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "鼠标",
+    "id": "oid-6ee72e953b30a67b",
+    "author": "Jono Martin",
+    "title": "23-Jan-07",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/geojono/368050222",
+    "split": "train",
+    "bbox": [
+      0.228125,
+      0.38541666,
+      0.8125,
+      0.80833334
+    ]
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "鼠标",
+    "id": "oid-76d8919159c2a5c5",
+    "author": "iTopic",
+    "title": "Mighty Mouse (4)",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/itopic/3580966273",
+    "split": "train",
+    "bbox": [
+      0.006134969,
+      0.35276073,
+      0.9969325,
+      0.65030676
+    ]
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "鼠标",
+    "id": "oid-6463145caf94b8a6",
+    "author": "Kate Haskell",
+    "title": "Who got an awesome new mouse out of the blue because her boss is awesome? This gal!",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/fuzzcat/8291741616",
+    "split": "train",
+    "bbox": [
+      0.05956679,
+      0.14079422,
+      0.92057765,
+      0.9097473
+    ]
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "鼠标",
+    "id": "oid-4e5a06da84daf5d8",
+    "author": "Antonio Las",
+    "title": "Mouse Logitech",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/antoniolas/4367543346",
+    "split": "train",
+    "bbox": [
+      0.013235294,
+      0.22394678,
+      0.87352943,
+      0.8248337
+    ]
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "鼠标",
+    "id": "oid-128f92487d754a0c",
+    "author": "Jonathan Sulo",
+    "title": "Logitech spöar Apple",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/jonathansulo/8411544430",
+    "split": "train",
+    "bbox": [
+      0.32655826,
+      0.057831325,
+      0.9918699,
+      0.9590362
+    ]
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "鼠标",
+    "id": "oid-5907a0344543cd13",
+    "author": "stephen boisvert",
+    "title": "Mouse infestation",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/srboisvert/16188435509",
+    "split": "train",
+    "bbox": [
+      0.19375,
+      0.42708334,
+      0.4125,
+      0.8208333
+    ]
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "鼠标",
+    "id": "oid-7408fef212a5d3bc",
+    "author": "Travis Wise",
+    "title": "Computer setup",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/photographingtravis/15297573662",
+    "split": "train",
+    "bbox": [
+      0.8625,
+      0.65208334,
+      1.0,
+      0.93541664
+    ]
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "鼠标",
+    "id": "oid-44615bece0a97866",
+    "author": "Koji Horaguchi",
+    "title": "新しい無線マウス",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/horaguchi/3361793375",
+    "split": "train",
+    "bbox": [
+      0.4546875,
+      0.1625,
+      0.815625,
+      0.9770833
+    ]
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "鼠标",
+    "id": "oid-4fe2fb3816b91c44",
+    "author": "Juan Pablo Olmo",
+    "title": "Music Commander",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/juanpol/1663593",
+    "split": "train",
+    "bbox": [
+      0.045138888,
+      0.17897727,
+      0.9236111,
+      0.80965906
+    ]
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "鼠标",
+    "id": "oid-398328305b2ed3d7",
+    "author": "Emilian Robert Vicol",
+    "title": "Notebook-Mouse_26022-480x360",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/free-stock/4817557344",
+    "split": "train",
+    "bbox": [
+      0.15833333,
+      0.2,
+      0.79375,
+      0.8361111
+    ]
+  },
+  {
+    "dataset": "Flickr（Openverse 索引）",
+    "label": "鼠标",
+    "id": "flickr-6848810640",
+    "author": "Trostle",
+    "title": "Computer Mouse Isolated on White Background",
+    "license": "BY",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/42183150@N00/6848810640",
+    "split": "train"
+  },
+  {
+    "dataset": "Flickr（Openverse 索引）",
+    "label": "鼠标",
+    "id": "flickr-5728483245",
+    "author": "espensorvik",
+    "title": "Computer Mouse",
+    "license": "BY",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/28478778@N05/5728483245",
+    "split": "train"
+  },
+  {
+    "dataset": "Flickr（Openverse 索引）",
+    "label": "鼠标",
+    "id": "flickr-5814445552",
+    "author": "stoneysteiner",
+    "title": "computer mouse",
+    "license": "BY",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/62790932@N06/5814445552",
+    "split": "train"
+  },
+  {
+    "dataset": "Flickr（Openverse 索引）",
+    "label": "鼠标",
+    "id": "flickr-5297464066",
+    "author": "Si1very",
+    "title": "Computer Mouse, Mousepad & Hand",
+    "license": "BY-SA",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://www.flickr.com/photos/93592462@N00/5297464066",
+    "split": "train"
+  },
+  {
+    "dataset": "Flickr（Openverse 索引）",
+    "label": "鼠标",
+    "id": "flickr-33218207918",
+    "author": "dejankrsmanovic",
+    "title": "Black Computer Mouse on Table",
+    "license": "BY",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/155403590@N07/33218207918",
+    "split": "train"
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "鼠标",
+    "id": "oid-a4c23a3629f31cd7",
+    "author": "Dmitry Dzhus",
+    "title": "Performance MX",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/nothingpersonal/6838103398",
+    "split": "test",
+    "bbox": [
+      0.215625,
+      0.20833333,
+      0.7375,
+      0.78333336
+    ]
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "鼠标",
+    "id": "oid-ed6fd1df89836efe",
+    "author": "Ananta Bhadra Lamichhane",
+    "title": "The Couple",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/anantablamichhane/437772694",
+    "split": "train",
+    "bbox": [
+      0.4640625,
+      0.22291666,
+      0.95625,
+      0.9291667
+    ]
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "鼠标",
+    "id": "oid-a88cf9722f76deeb",
+    "author": "David Svensson",
+    "title": "Mionixmus",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/standout/4168779009",
+    "split": "test",
+    "bbox": [
+      0.1765625,
+      0.15833333,
+      0.9125,
+      0.73541665
+    ]
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "鼠标",
+    "id": "oid-8509d5c40c40b78a",
+    "author": "Nam Ngo",
+    "title": "_DSC0322",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/namsj/21855046725",
+    "split": "train",
+    "bbox": [
+      0.24926254,
+      0.32300884,
+      0.7418879,
+      0.7345133
+    ]
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "鼠标",
+    "id": "oid-a351fe3136692dcb",
+    "author": "Toms Baugis",
+    "title": "MX-400 Front",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/toms/127899401",
+    "split": "train",
+    "bbox": [
+      0.1046875,
+      0.09583333,
+      0.7,
+      0.7895833
+    ]
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "鼠标",
+    "id": "oid-579a1a7868334127",
+    "author": "Jon Åslund",
+    "title": "For a while, it was flying",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/jooon/1800689004",
+    "split": "train",
+    "bbox": [
+      0.0625,
+      0.1125,
+      0.2625,
+      0.21041666
+    ]
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "鼠标",
+    "id": "oid-c95d9c2d3db9c72c",
+    "author": "frankieleon",
+    "title": "Gotcha",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/armydre2008/3332094346",
+    "split": "test",
+    "bbox": [
+      0.496875,
+      0.19583334,
+      0.86875,
+      0.98125
+    ]
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "骰子",
+    "id": "oid-7ebeeb2a65388485",
+    "author": "Nicolas Buffler",
+    "title": "Projet 365 - 144/365",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/nicolasbuffler/11984798026",
+    "split": "test",
+    "bbox": [
+      0.090252705,
+      0.11371841,
+      0.7689531,
+      0.8429603
+    ]
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "骰子",
+    "id": "oid-6673cd4841ccb627",
+    "author": "Edward Webb",
+    "title": "8.8.2008",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/crazyeddie/2747588852",
+    "split": "train",
+    "bbox": [
+      0.16519174,
+      0.59070796,
+      0.38495576,
+      0.920354
+    ]
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "骰子",
+    "id": "oid-3101436c3ee641ae",
+    "author": "Nico Nelson",
+    "title": "030111 03-365 The stars that played with laughing sams dice",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/niconelson/5329789506",
+    "split": "train",
+    "bbox": [
+      0.066273935,
+      0.022172948,
+      0.5552283,
+      0.7450111
+    ]
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "骰子",
+    "id": "oid-76048660604b83ac",
+    "author": "jfh686",
+    "title": "Dice",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/jfh686/2773230532",
+    "split": "train",
+    "bbox": [
+      0.059130434,
+      0.19259259,
+      0.3026087,
+      0.8111111
+    ]
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "骰子",
+    "id": "oid-019d4676e353ac67",
+    "author": "Sparsh Ahuja",
+    "title": "_MG_3768",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/weliveinabeautifulworld/6943859794",
+    "split": "train",
+    "bbox": [
+      0.36725664,
+      0.25442478,
+      0.65929204,
+      0.6814159
+    ]
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "骰子",
+    "id": "oid-404d3a59635c0dc6",
+    "author": "Rodrigo Gómez Sanz",
+    "title": "Dado",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/rodrigomezs/16138555713",
+    "split": "train",
+    "bbox": [
+      0.3234375,
+      0.15031315,
+      0.825,
+      0.81628394
+    ]
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "骰子",
+    "id": "oid-46ce9404903c498f",
+    "author": "Josep Ma. Rosell",
+    "title": "Cherish the moments",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/batega/1333718569",
+    "split": "train",
+    "bbox": [
+      0.103125,
+      0.6,
+      0.371875,
+      0.9916667
+    ]
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "骰子",
+    "id": "oid-8f8e0cec9f59b097",
+    "author": "Imágenes Gratis Online",
+    "title": "bn1g",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/130481724@N06/22095150282",
+    "split": "train",
+    "bbox": [
+      0.15044248,
+      0.27876106,
+      0.5575221,
+      0.86946905
+    ]
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "骰子",
+    "id": "oid-92f33bd51bce5f76",
+    "author": "Gregory Austin",
+    "title": "Day 94 - Politician Eyes",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/evilgreg/5070013914/",
+    "split": "train",
+    "bbox": [
+      0.07522124,
+      0.4579646,
+      0.37168142,
+      0.91150445
+    ]
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "骰子",
+    "id": "oid-ec25a842c66f77c8",
+    "author": "Julio Enriquez",
+    "title": "Project Cure Casino Night @ Grand Hyatt 2011",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/julioenriquez/5629840604",
+    "split": "test",
+    "bbox": [
+      0.24631268,
+      0.028761063,
+      0.6696165,
+      0.5442478
+    ]
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "骰子",
+    "id": "oid-b842afd99d0cf1f6",
+    "author": "Pablo RM",
+    "title": "Dados artesanales",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/yon_demon/15751860522",
+    "split": "train",
+    "bbox": [
+      0.44765344,
+      0.4440433,
+      0.6895307,
+      0.72743684
+    ]
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "骰子",
+    "id": "oid-9f89d9fe65d63a1f",
+    "author": "coolabanana",
+    "title": "negative dice",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/coolabanana/2101754124",
+    "split": "test",
+    "bbox": [
+      0.32132965,
+      0.2,
+      0.61218834,
+      0.71294117
+    ]
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "骰子",
+    "id": "oid-cfa8ea2dba6b45f9",
+    "author": "Michael Reuter",
+    "title": "Alea iacta est",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/michaelreuter/4857389063",
+    "split": "train",
+    "bbox": [
+      0.076682314,
+      0.23541667,
+      0.34428796,
+      0.62708336
+    ]
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "骰子",
+    "id": "oid-8f35e22d91721bdb",
+    "author": "Duncan Hull",
+    "title": "τα ζάρι : Dice",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/dullhunk/6097248541",
+    "split": "train",
+    "bbox": [
+      0.2422452,
+      0.3222958,
+      0.41802067,
+      0.6578366
+    ]
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "骰子",
+    "id": "oid-f49931ac8cfc336c",
+    "author": "Jeff Turner",
+    "title": "Untitled",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/respres/6780216748",
+    "split": "train",
+    "bbox": [
+      0.059375,
+      0.045833334,
+      0.8390625,
+      1.0
+    ]
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "耳机",
+    "id": "oid-4879a8d9c8942d4f",
+    "author": "Max",
+    "title": "headphones",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/bitninja/18222952",
+    "split": "train",
+    "bbox": [
+      0.0175,
+      0.015250545,
+      0.965,
+      1.0
+    ]
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "耳机",
+    "id": "oid-462da63749fae994",
+    "author": "Kevin Krejci",
+    "title": "Fribi",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/kevinkrejci/6944811956",
+    "split": "train",
+    "bbox": [
+      0.2725632,
+      0.46028882,
+      0.83935016,
+      0.8068592
+    ]
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "耳机",
+    "id": "oid-5e831cbdbb666c0d",
+    "author": "Leslie Jones",
+    "title": "When the music stops...",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/lesliejones_rstrctd/8404382447/",
+    "split": "test",
+    "bbox": [
+      0.06775701,
+      0.023743017,
+      1.0,
+      0.67318434
+    ]
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "耳机",
+    "id": "oid-1eeda2f2e8f31933",
+    "author": "Angel Arcones",
+    "title": "Dia 83: Saber escuchar",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/freddy-click-boy/3202208642",
+    "split": "train",
+    "bbox": [
+      0.0,
+      0.067226894,
+      0.9409938,
+      1.0
+    ]
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "耳机",
+    "id": "oid-3c8454d0ff068b71",
+    "author": "Javonni Christopher",
+    "title": "Untitled",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/junit16/6078796724",
+    "split": "test",
+    "bbox": [
+      0.2296875,
+      0.24791667,
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "耳机",
+    "id": "oid-0908dd33cf950266",
+    "author": "Orin Zebest",
+    "title": "Quiet Now",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/orinrobertjohn/2559333952",
+    "split": "test",
+    "bbox": [
+      0.29941002,
+      0.090707965,
+      0.90855455,
+      0.75
+    ]
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "耳机",
+    "id": "oid-25d9787f2ccde077",
+    "author": "Tatsuo Yamashita",
+    "title": "BOSE QuietComfort 20i",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/yto/12672448254",
+    "split": "train",
+    "bbox": [
+      0.0828125,
+      0.045833334,
+      0.9140625,
+      0.97291666
+    ]
+  },
+  {
+    "dataset": "Open Images V7",
+    "label": "耳机",
+    "id": "oid-63f967b2b0da649d",
+    "author": "Karl Baron",
+    "title": "Philips SBH6100",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/kalleboo/2290818949",
+    "split": "train",
+    "bbox": [
+      0.0,
+      0.0875,
+      0.9828125,
+      0.8375
+    ]
+  },
+  {
+    "dataset": "Flickr（Openverse 索引）",
+    "label": "钢笔",
+    "id": "flickr-6943896489",
+    "author": "rmhowie",
+    "title": "Fountain Pen",
+    "license": "BY-SA",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://www.flickr.com/photos/44554023@N07/6943896489",
+    "split": "test"
+  },
+  {
+    "dataset": "Flickr（Openverse 索引）",
+    "label": "钢笔",
+    "id": "flickr-524782536",
+    "author": "realblades",
+    "title": "Fountain pen, cheap",
+    "license": "BY-SA",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://www.flickr.com/photos/7819308@N05/524782536",
+    "split": "test"
+  },
+  {
+    "dataset": "Flickr（Openverse 索引）",
+    "label": "钢笔",
+    "id": "flickr-5457715177",
+    "author": "matsuyuki",
+    "title": "Fountain pens",
+    "license": "BY-SA",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://www.flickr.com/photos/12173213@N00/5457715177",
+    "split": "test"
+  },
+  {
+    "dataset": "Flickr（Openverse 索引）",
+    "label": "钢笔",
+    "id": "flickr-6805848192",
+    "author": "Yuya Tamai",
+    "title": "Fountain pens",
+    "license": "BY",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/76758469@N00/6805848192",
+    "split": "train"
+  },
+  {
+    "dataset": "Flickr（Openverse 索引）",
+    "label": "钢笔",
+    "id": "flickr-2888149330",
+    "author": "vidalia_11",
+    "title": "Esterbrook fountain pen",
+    "license": "BY",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/56832361@N00/2888149330",
+    "split": "train"
+  },
+  {
+    "dataset": "Flickr（Openverse 索引）",
+    "label": "钢笔",
+    "id": "flickr-4474661498",
+    "author": "Bharath Kishore",
+    "title": "All my fountain Pens!!",
+    "license": "BY-SA",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://www.flickr.com/photos/7921163@N02/4474661498",
+    "split": "train"
+  },
+  {
+    "dataset": "Flickr（Openverse 索引）",
+    "label": "钢笔",
+    "id": "flickr-3502809334",
+    "author": "mrbill",
+    "title": "Lamy Fountain Pens",
+    "license": "BY",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/41894183508@N01/3502809334",
+    "split": "train"
+  },
+  {
+    "dataset": "Flickr（Openverse 索引）",
+    "label": "钢笔",
+    "id": "flickr-8216434297",
+    "author": "dvanzuijlekom",
+    "title": "Visconti Rembrandt fountain pen nib (close-up)",
+    "license": "BY-SA",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://www.flickr.com/photos/52365139@N05/8216434297",
+    "split": "train"
+  }
+]
