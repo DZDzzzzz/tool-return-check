@@ -14,30 +14,30 @@ const fourRules = (() => {
     return { ...first, uncertain: first.score < .75 || first.score - second.score < .15 };
   }
 
-  function evaluate(predictions) {
+  function evaluate(predictions, expected = tools) {
     const detected = predictions.map(({ label, uncertain }) => uncertain ? null : label);
     const reviews = predictions.map(({ uncertain, label }) => uncertain || (
-      label !== empty && detected.filter((item) => item === label).length > 1));
+      label !== empty && (!expected.includes(label) || detected.filter((item) => item === label).length > 1)));
     const cards = predictions.map(({ label }, i) => {
       if (reviews[i]) return { tone: "warn", status: "待复核" };
-      if (label === tools[i]) return { tone: "good", status: "已归位" };
+      if (label === expected[i]) return { tone: "good", status: "已归位" };
       if (label === empty) return { tone: "bad", status: "格子为空" };
       return { tone: "warn", status: "位置放错" };
     });
-    const locations = tools.map((tool) => detected.indexOf(tool));
+    const locations = expected.map((tool) => detected.indexOf(tool));
     const reviewSlots = slots.filter((_, i) => reviews[i]);
     const swaps = [];
     const moves = [];
-    for (let target = 0; target < tools.length; target++) {
+    for (let target = 0; target < expected.length; target++) {
       const from = locations[target];
       if (from < 0 || from === target || reviews[from]) continue;
       if (locations[from] === target && !reviews[target]) {
         if (target < from) swaps.push([from, target]);
       } else {
-        moves.push({ from, target, tool: tools[target] });
+        moves.push({ from, target, tool: expected[target] });
       }
     }
-    const missing = reviewSlots.length ? [] : tools.filter((_, i) => locations[i] < 0);
+    const missing = reviewSlots.length ? [] : expected.filter((_, i) => locations[i] < 0);
     let title = "全部归位";
     let tone = "good";
     const detail = [];

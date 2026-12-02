@@ -9,6 +9,7 @@ const ui = Object.fromEntries([
 const exampleButtons = [...document.querySelectorAll(".example")];
 const { tools: expected, slots: slotIds, empty, rankPrediction, evaluate, getRegions } = fourRules;
 const examples = fourExamples;
+const custom = typeof customLayout === "undefined" ? null : customLayout;
 const state = { photo: null, crop: null, request: 0, revision: 0, check: 0, loading: false, checking: false };
 const inputCanvas = document.createElement("canvas");
 const inputContext = inputCanvas.getContext("2d");
@@ -183,8 +184,7 @@ for (const handle of document.querySelectorAll(".handle")) {
   });
 }
 
-function predictSlot(model, image, region) {
-  const { network, labels, imageSize } = model;
+function preprocessSlot(image, region, imageSize) {
   const [left, top, right, bottom] = region;
   // Exclude the divider and paper edge, matching the training crops.
   const inset = .012;
@@ -206,11 +206,18 @@ function predictSlot(model, image, region) {
   inputContext.fillRect(0, 0, imageSize, imageSize);
   inputContext.drawImage(image, sourceX, sourceY, sourceWidth, sourceHeight,
     (imageSize - width) / 2, (imageSize - height) / 2, width, height);
-  const scores = tf.tidy(() => {
-    const input = tf.browser.fromPixels(inputCanvas).toFloat().div(127).sub(1).expandDims(0);
-    return Array.from(network.predict(input).dataSync());
-  });
+  return tf.browser.fromPixels(inputCanvas).toFloat().div(127).sub(1).expandDims(0);
+}
+
+function predictSlot(model, image, region) {
+  const { network, labels, imageSize } = model;
+  const scores = tf.tidy(() => Array.from(network.predict(preprocessSlot(image, region, imageSize)).dataSync()));
   return rankPrediction(labels, scores);
+}
+
+function extractFeatures(model, image, region) {
+  const { network, imageSize } = model;
+  return tf.tidy(() => Array.from(network.layers[0].predict(preprocessSlot(image, region, imageSize)).dataSync()));
 }
 
 function renderResult(title, detail, tone = "idle", predictions, cards) {
@@ -226,13 +233,20 @@ function renderResult(title, detail, tone = "idle", predictions, cards) {
     card.dataset.tone = status.tone;
     card.querySelector(".slot-status").textContent = status.status;
     card.querySelector("p").textContent = prediction ?
-      (status.status === "待复核" ? "候选 " : "识别到 ") + prediction.label + " · " + Math.round(prediction.score * 100) + "%" :
+      (prediction.label === "未确认" ? "未找到把握足够的物品样本" :
+        (status.status === "待复核" ? "候选 " : "识别到 ") + prediction.label + " · " +
+        (custom ? "相似度 " : "") + Math.round(prediction.score * 100) + "%") :
       "等待识别";
   }
 }
 
 async function verify(replace = false) {
   if (!state.photo || state.loading || (state.checking && !replace)) return;
+  const profile = custom?.getProfile();
+  if (profile?.missing.length) {
+    renderResult("请先录入参考样本", "待录入：" + profile.missing.join("、") + "。", "warn");
+    return;
+  }
   const check = ++state.check;
   const revision = state.revision;
   const { image } = state.photo;
@@ -244,8 +258,10 @@ async function verify(replace = false) {
     const model = await loadModel();
     await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
     if (revision !== state.revision) return;
-    const predictions = regions.map((region) => predictSlot(model, image, region));
-    const { title, detail, tone, cards } = evaluate(predictions);
+    const predictions = regions.map((region) => profile
+      ? custom.classify(extractFeatures(model, image, region), profile.candidates)
+      : predictSlot(model, image, region));
+    const { title, detail, tone, cards } = evaluate(predictions, profile?.expected);
     renderResult(title, detail, tone, predictions, cards);
   } catch (error) {
     console.error(error);
@@ -277,4 +293,21 @@ for (const button of exampleButtons) {
   button.addEventListener("click", () => void useExample(button.dataset.example));
 }
 
-void useExample("swap");
+if (custom) {
+  custom.connect({
+    loadFeatures: async (image, region) => extractFeatures(await loadModel(), image, region),
+    selectBoardSlot: (index) => state.photo && !state.loading
+      ? { image: state.photo.image, region: getRegions(state.crop)[index] }
+      : null,
+    resetResult: (names) => {
+      state.revision++;
+      for (const [i, slot] of slotIds.entries()) {
+        ui["result-" + slot.toLowerCase()].querySelector("h3").textContent = names[i] + "位置";
+      }
+      renderResult("等待核验", "录入当前四种物品和空格的参考样本，再上传收纳板照片核验。");
+    }
+  });
+  updateButtons();
+} else {
+  void useExample("swap");
+}

@@ -7,6 +7,8 @@
   white-space: nowrap;
 }
 
+.catalog-link { color: #bdf39b; font-weight: 700; text-underline-offset: 4px; }
+
 .four-grid .slot-overlay { bottom: auto; height: var(--row); }
 .four-grid .slot-c, .four-grid .slot-d { top: var(--row); bottom: 0; height: auto; }
 .four-grid .slot-c { left: 0; width: var(--split); }

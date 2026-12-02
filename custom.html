@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121816">
+  <title>归位了吗？ · 自定义四格</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./vendor/tf.min.js"></script>
+  <link rel="stylesheet" href="./four.css">
+  <script defer src="./examples-four/layouts.js"></script>
+  <script defer src="./four-rules.js"></script>
+  <link rel="stylesheet" href="./custom.css">
+  <script defer src="./item-library.js"></script>
+  <script defer src="./item-matcher.js"></script>
+  <script defer src="./custom-layout.js"></script>
+  <script defer src="./four.js"></script>
+</head>
+<body class="four-grid">
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span> 实验工具核验</div>
+      <a class="mode-link" href="./">查看固定四格</a>
+      <span class="model-status" id="model-status" data-tone="idle" role="status">参考匹配模式</span>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">自定义四格</h1>
+      <p>从 120 种物品中选择四种，录入实物参考照片后核验归位。</p>
+    </section>
+    <section class="configuration" aria-label="核验方案与参考样本">
+      <form class="panel tool-profile" id="layout-form">
+        <h2>板位设置</h2>
+        <div class="slot-selects">
+          <label for="layout-A">A · 左上<select id="layout-A" required></select></label>
+          <label for="layout-B">B · 右上<select id="layout-B" required></select></label>
+          <label for="layout-C">C · 左下<select id="layout-C" required></select></label>
+          <label for="layout-D">D · 右下<select id="layout-D" required></select></label>
+        </div>
+        <div class="profile-actions">
+          <button type="submit" class="button secondary">保存板位</button>
+          <p id="layout-message" role="status"></p>
+        </div>
+        <p id="profile-status" class="config-note" role="status"></p>
+      </form>
+      <section class="panel tool-profile" aria-labelledby="reference-title">
+        <h2 id="reference-title">参考样本</h2>
+        <p class="config-note">每种物品至少 1 张，建议从不同角度拍 2–3 张。空格也需要一张同背景照片。</p>
+        <div class="sample-selects">
+          <label for="reference-item">录入物品<select id="reference-item"></select></label>
+          <label for="reference-slot">照片区域
+            <select id="reference-slot">
+              <option value="A">A · 左上</option><option value="B">B · 右上</option>
+              <option value="C">C · 左下</option><option value="D">D · 右下</option>
+            </select>
+          </label>
+        </div>
+        <div class="profile-actions sample-actions">
+          <button type="button" class="button secondary" id="sample-from-board">从整板录入所选格</button>
+          <button type="button" class="button secondary" id="reference-file-button">上传单格参考照</button>
+          <button type="button" class="button text-button" id="remove-reference">移除最近样本</button>
+          <input type="file" id="reference-file" accept="image/*" hidden>
+        </div>
+        <p class="config-note" id="reference-count" role="status"></p>
+        <p class="config-note" id="registration-status" role="status"></p>
+      </section>
+    </section>
+    <div class="workspace">
+      <section class="panel photo-panel" aria-labelledby="photo-title">
+        <div class="panel-heading">
+          <div>
+            <h2 id="photo-title">收纳板照片</h2>
+            <p id="photo-kind">等待上传照片</p>
+          </div>
+          <button class="button secondary" id="upload" type="button">上传照片</button>
+          <input type="file" id="photo-file" accept="image/*" hidden>
+        </div>
+        <div class="viewer" id="viewer" aria-busy="true">
+          <p class="placeholder" id="placeholder">载入照片后，可调整框线进行核验。</p>
+          <div class="photo-frame" id="photo-frame" hidden>
+            <img id="photo" alt="" draggable="false">
+            <div class="crop" id="crop">
+              <div class="slot-overlay slot-a" id="overlay-a" data-tone="idle"><span>A</span></div>
+              <div class="slot-overlay slot-b" id="overlay-b" data-tone="idle"><span>B</span></div>
+              <div class="slot-overlay slot-c" id="overlay-c" data-tone="idle"><span>C</span></div>
+              <div class="slot-overlay slot-d" id="overlay-d" data-tone="idle"><span>D</span></div>
+              <button type="button" class="handle corner nw" data-handle="nw" aria-label="调整框线左上角"></button>
+              <button type="button" class="handle corner ne" data-handle="ne" aria-label="调整框线右上角"></button>
+              <button type="button" class="handle corner sw" data-handle="sw" aria-label="调整框线左下角"></button>
+              <button type="button" class="handle corner se" data-handle="se" aria-label="调整框线右下角"></button>
+              <button type="button" class="handle divider" data-handle="split" aria-label="调整左右分隔线"></button>
+              <button type="button" class="handle row-divider" data-handle="row" aria-label="调整上下分隔线"></button>
+            </div>
+          </div>
+        </div>
+        <div class="photo-footer">
+          <p id="photo-help">拖动角点贴合纸边，再用两个中线把手对齐分隔线。</p>
+          <button class="button text-button" id="reset" type="button" disabled>重置框线</button>
+        </div>
+        <p class="photo-error" id="photo-error" role="alert" hidden></p>
+      </section>
+      <section class="panel result-panel" aria-labelledby="result-title">
+        <div class="panel-heading">
+          <h2 id="result-title">核验结果</h2>
+        </div>
+        <div class="result-body" id="result-body" aria-live="polite">
+          <div class="summary" id="summary" data-tone="idle">
+            <div class="summary-label" id="summary-label">等待核验</div>
+            <p id="summary-detail">载入照片后，即可检查四个格子。</p>
+          </div>
+          <div class="slot-result" id="result-a" data-tone="idle">
+            <span class="slot-letter">A</span>
+            <div class="slot-info"><h3>剪刀位置</h3><p>等待识别</p></div>
+            <span class="slot-status">待核验</span>
+          </div>
+          <div class="slot-result" id="result-b" data-tone="idle">
+            <span class="slot-letter">B</span>
+            <div class="slot-info"><h3>螺丝刀位置</h3><p>等待识别</p></div>
+            <span class="slot-status">待核验</span>
+          </div>
+          <div class="slot-result" id="result-c" data-tone="idle">
+            <span class="slot-letter">C</span>
+            <div class="slot-info"><h3>绝缘胶带位置</h3><p>等待识别</p></div>
+            <span class="slot-status">待核验</span>
+          </div>
+          <div class="slot-result" id="result-d" data-tone="idle">
+            <span class="slot-letter">D</span>
+            <div class="slot-info"><h3>短直尺位置</h3><p>等待识别</p></div>
+            <span class="slot-status">待核验</span>
+          </div>
+        </div>
+        <div class="result-actions">
+          <button type="button" class="button primary" id="verify" disabled>核验工具</button>
+          <p>参考特征和板位设置保存在当前浏览器。</p>
+        </div>
+      </section>
+    </div>
+    <section class="example-section" aria-labelledby="library-title">
+      <div class="example-heading"><h2 id="library-title">物品库</h2><p id="library-count" role="status"></p></div>
+      <div class="library-filters">
+        <label for="item-search">搜索名称<input id="item-search" type="search" placeholder="例如：卷尺"></label>
+        <label for="category-filter">分类<select id="category-filter"><option value="">全部分类</option></select></label>
+      </div>
+      <p class="config-note">点击物品可前往录入。已录入的物品显示绿色边框。</p>
+      <div id="library-entries" class="library-entries"></div>
+    </section>
+  </main>
+</body>
+</html>
