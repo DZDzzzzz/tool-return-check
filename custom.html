@@ -13,6 +13,8 @@
   <link rel="stylesheet" href="./custom.css">
   <script defer src="./item-library.js"></script>
   <script defer src="./item-matcher.js"></script>
+  <script defer src="./real-photo-model.js"></script>
+  <script defer src="./board-vision.js"></script>
   <script defer src="./custom-layout.js"></script>
   <script defer src="./four.js"></script>
 </head>
@@ -21,18 +23,24 @@
     <div class="shell topbar-inner">
       <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span> 实验工具核验</div>
       <a class="mode-link" href="./">查看固定四格</a>
-      <span class="model-status" id="model-status" data-tone="idle" role="status">参考匹配模式</span>
+      <span class="model-status" id="model-status" data-tone="idle" role="status">等待核验</span>
     </div>
   </header>
   <main class="shell">
     <section class="intro" aria-labelledby="page-title">
       <h1 id="page-title">自定义四格</h1>
-      <p>从 120 种物品中选择四种，录入实物参考照片后核验归位。</p>
+      <p>设置四个标准位置，上传整板照片核验。可选择 50 类模型或参考照匹配。</p>
       <p><a class="catalog-link" href="./real-photo.html">试用公开照片训练的识别 ›</a></p>
     </section>
     <section class="configuration" aria-label="核验方案与参考样本">
       <form class="panel tool-profile" id="layout-form">
         <h2>板位设置</h2>
+        <label for="verify-mode">核验方式
+          <select id="verify-mode">
+            <option value="model">50 类模型</option>
+            <option value="reference">参考照匹配</option>
+          </select>
+        </label>
         <div class="slot-selects">
           <label for="layout-A">A · 左上<select id="layout-A" required></select></label>
           <label for="layout-B">B · 右上<select id="layout-B" required></select></label>

@@ -14,6 +14,7 @@ const state = { photo: null, crop: null, request: 0, revision: 0, check: 0, load
 const inputCanvas = document.createElement("canvas");
 const inputContext = inputCanvas.getContext("2d");
 let modelPromise;
+let autoModelPromise;
 let activeDrag;
 
 function updateButtons() {
@@ -58,7 +59,17 @@ function loadModel() {
 }
 
 function imageCrop(image, pixels) {
-  if (!pixels) return { x0: .045, y0: .055, x1: .955, y1: .945, split: .5, row: .5 };
+  if (!pixels) {
+    if (!custom) return { x0: .045, y0: .055, x1: .955, y1: .945, split: .5, row: .5 };
+    const canvas = document.createElement("canvas");
+    const scale = 320 / Math.max(image.naturalWidth, image.naturalHeight);
+    canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+    canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+    const context = canvas.getContext("2d");
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+    const data = context.getImageData(0, 0, canvas.width, canvas.height);
+    return boardVision.detectCrop(data.data, data.width, data.height);
+  }
   const [x0, y0, x1, y1, split, row] = pixels;
   return { x0: x0 / image.naturalWidth, y0: y0 / image.naturalHeight,
     x1: x1 / image.naturalWidth, y1: y1 / image.naturalHeight, split: split / image.naturalWidth, row: row / image.naturalHeight };
@@ -93,7 +104,8 @@ async function setPhoto(src, { exampleName, objectUrl } = {}) {
     ui["photo-frame"].style.setProperty("--ratio", image.naturalWidth / image.naturalHeight);
     ui["photo-frame"].hidden = false;
     ui.placeholder.hidden = true;
-    ui["photo-kind"].textContent = example ? "模拟示例 · " + example.label : "已上传照片";
+    ui["photo-kind"].textContent = example ? "模拟示例 · " + example.label : "已上传照片" +
+      (custom ? (initialCrop.detected ? " · 已找到四格框线" : " · 已居中分格，可微调") : "");
     for (const button of exampleButtons) {
       button.setAttribute("aria-pressed", String(button.dataset.example === exampleName));
     }
@@ -113,7 +125,7 @@ async function setPhoto(src, { exampleName, objectUrl } = {}) {
       updateButtons();
     }
   }
-  if (exampleName) await verify(true);
+  if (exampleName || custom?.getProfile().mode === "model") await verify(true);
 }
 
 function useExample(name) {
@@ -220,7 +232,7 @@ function extractFeatures(model, image, region) {
   return tf.tidy(() => Array.from(network.layers[0].predict(preprocessSlot(image, region, imageSize)).dataSync()));
 }
 
-function renderResult(title, detail, tone = "idle", predictions, cards) {
+function renderResult(title, detail, tone = "idle", predictions, cards, mode) {
   ui["summary-label"].textContent = title;
   ui["summary-detail"].textContent = detail;
   ui.summary.dataset.tone = tone;
@@ -235,9 +247,34 @@ function renderResult(title, detail, tone = "idle", predictions, cards) {
     card.querySelector("p").textContent = prediction ?
       (prediction.label === "未确认" ? "未找到把握足够的物品样本" :
         (status.status === "待复核" ? "候选 " : "识别到 ") + prediction.label + " · " +
-        (custom ? "相似度 " : "") + Math.round(prediction.score * 100) + "%") :
+        (prediction.blank ? "浅色空格" : (mode === "reference" ? "相似度 " : mode === "model" ? "模型分数 " : "") +
+        Math.round(Math.max(0, Math.min(1, prediction.score)) * 100) + "%")) :
       "等待识别";
   }
+}
+
+function loadAutoModel() {
+  if (!autoModelPromise) {
+    autoModelPromise = fetch("./real-photo-data-v4/model.json").then((response) => {
+      if (!response.ok) throw new Error("50-class model could not load.");
+      return response.json();
+    }).then((bank) => boardVision.makeClassifier(bank, itemMatcher, realPhotoModel)).catch((error) => {
+      autoModelPromise = null;
+      throw error;
+    });
+  }
+  return autoModelPromise;
+}
+
+function predictAutoSlot(classifier, model, image, region) {
+  return tf.tidy(() => {
+    const input = preprocessSlot(image, region, model.imageSize);
+    return classifier.classify({
+      pixels: inputContext.getImageData(0, 0, model.imageSize, model.imageSize).data,
+      size: model.imageSize,
+      features: () => Array.from(model.network.layers[0].predict(input).dataSync())
+    });
+  });
 }
 
 async function verify(replace = false) {
@@ -255,14 +292,23 @@ async function verify(replace = false) {
   updateButtons();
   renderResult("正在核验", "正在识别四个格子。");
   try {
-    const model = await loadModel();
+    const [model, automatic] = await Promise.all([
+      loadModel(), profile?.mode === "model" ? loadAutoModel() : null
+    ]);
     await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
     if (revision !== state.revision) return;
-    const predictions = regions.map((region) => profile
-      ? custom.classify(extractFeatures(model, image, region), profile.candidates)
-      : predictSlot(model, image, region));
-    const { title, detail, tone, cards } = evaluate(predictions, profile?.expected);
-    renderResult(title, detail, tone, predictions, cards);
+    const unsupported = automatic ? profile.expected.filter((name) => !automatic.labels.has(name)) : [];
+    if (unsupported.length) {
+      renderResult("方案有未训练类别", unsupported.join("、") + "请使用参考照匹配，或修改板位。", "warn");
+      return;
+    }
+    const predictions = regions.map((region) => {
+      if (automatic) return predictAutoSlot(automatic, model, image, region);
+      if (profile) return custom.classify(extractFeatures(model, image, region), profile.candidates);
+      return predictSlot(model, image, region);
+    });
+    const { title, detail, tone, cards } = evaluate(predictions, profile?.expected, { allowForeign: !!automatic });
+    renderResult(title, detail, tone, predictions, cards, profile?.mode);
   } catch (error) {
     console.error(error);
     if (revision === state.revision) {
@@ -304,7 +350,9 @@ if (custom) {
       for (const [i, slot] of slotIds.entries()) {
         ui["result-" + slot.toLowerCase()].querySelector("h3").textContent = names[i] + "位置";
       }
-      renderResult("等待核验", "录入当前四种物品和空格的参考样本，再上传收纳板照片核验。");
+      const reference = custom.getProfile().mode === "reference";
+      renderResult("等待核验", reference ? "录入当前四种物品和空格的参考样本，再上传收纳板照片核验。" :
+        "上传后自动分格并核验，框线偏移时可微调后重新核验。");
     }
   });
   updateButtons();

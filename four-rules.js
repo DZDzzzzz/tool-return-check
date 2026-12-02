@@ -14,12 +14,16 @@ const fourRules = (() => {
     return { ...first, uncertain: first.score < .75 || first.score - second.score < .15 };
   }
 
-  function evaluate(predictions, expected = tools) {
+  function evaluate(predictions, expected = tools, { allowForeign = false } = {}) {
     const detected = predictions.map(({ label, uncertain }) => uncertain ? null : label);
-    const reviews = predictions.map(({ uncertain, label }) => uncertain || (
-      label !== empty && (!expected.includes(label) || detected.filter((item) => item === label).length > 1)));
+    const foreign = predictions.map(({ label, uncertain }) => allowForeign && !uncertain &&
+      label !== empty && !expected.includes(label));
+    const reviews = predictions.map(({ uncertain, label }, i) => uncertain || (
+      label !== empty && !foreign[i] &&
+      (!expected.includes(label) || detected.filter((item) => item === label).length > 1)));
     const cards = predictions.map(({ label }, i) => {
       if (reviews[i]) return { tone: "warn", status: "待复核" };
+      if (foreign[i]) return { tone: "warn", status: "非本板物品" };
       if (label === expected[i]) return { tone: "good", status: "已归位" };
       if (label === empty) return { tone: "bad", status: "格子为空" };
       return { tone: "warn", status: "位置放错" };
@@ -62,6 +66,9 @@ const fourRules = (() => {
     }
     for (const { from, target, tool } of moves) {
       detail.push("将 " + slots[from] + " 格的" + tool + "归到 " + slots[target] + " 格。");
+    }
+    for (const [index, isForeign] of foreign.entries()) {
+      if (isForeign) detail.push(slots[index] + " 格识别到非本板物品" + detected[index] + "。");
     }
     if (missing.length) detail.push(missing.join("、") + "未在收纳板上识别到。");
     return { title, tone, detail: detail.join(""), cards, missing, swaps, moves, reviewSlots };

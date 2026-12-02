@@ -61,6 +61,10 @@ const customLayout = (() => {
 
     const entries = [...workspace.expected, empty];
     const missing = entries.filter((name) => !workspace.samples[name]?.length);
+    if (el("verify-mode").value === "model") {
+      el("profile-status").textContent = "请从已训练的 50 类中选择四件物品，上传整板照片后核验。";
+      return;
+    }
     el("profile-status").textContent = missing.length
       ? "当前方案待录入：" + missing.join("、")
       : "当前方案已就绪，可以核验";
@@ -130,10 +134,11 @@ const customLayout = (() => {
 
   function getProfile() {
     const expected = [...workspace.expected];
+    if (el("verify-mode").value === "model") return { expected, mode: "model", missing: [] };
     const targets = [...expected, empty];
     const missing = targets.filter((name) => !workspace.samples[name]?.length);
     const candidates = missing.length ? [] : compile(targets, workspace.samples);
-    return { expected, missing, candidates };
+    return { expected, mode: "reference", missing, candidates };
   }
 
   function connect(handlers) {
@@ -150,6 +155,10 @@ const customLayout = (() => {
     el("item-search").addEventListener("input", renderLibrary);
     el("category-filter").addEventListener("change", renderLibrary);
     el("reference-item").addEventListener("change", renderSamples);
+    el("verify-mode").addEventListener("change", () => {
+      binding.resetResult(workspace.expected);
+      renderSamples();
+    });
 
     el("layout-form").addEventListener("submit", (event) => {
       event.preventDefault();
