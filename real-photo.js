@@ -19,7 +19,14 @@ async function json(url) {
   return response.json();
 }
 
-const classifierPromise = json("./real-photo-data/model.json").then((model) => {
+const firstModel = new URLSearchParams(location.search).get("model") === "v1";
+const dataFolder = firstModel ? "./real-photo-data/" : "./real-photo-data-v2/";
+if (firstModel) {
+  const versionLink = get("version-link");
+  versionLink.href = "./real-photo.html";
+  versionLink.textContent = "返回扩训模型";
+}
+const classifierPromise = json(dataFolder + "model.json").then((model) => {
   if (model.version !== 1 || model.dimensions !== 1280 || model.labels.length < 3 ||
       model.weights.length !== model.dimensions * model.labels.length) throw new Error("Invalid photo model.");
   get("trained-labels").textContent = "本次训练 " + model.labels.length + " 种：" + model.labels.join("、") + "。";
@@ -29,10 +36,16 @@ void classifierPromise.catch((error) => {
   console.error(error);
   get("trained-labels").textContent = "无法读取训练类别。";
 });
-void json("./real-photo-data/summary.json").then(({ train, test }) => {
+void json(dataFolder + "summary.json").then(({ train, test, addedLabels, addedTest }) => {
   get("test-summary").textContent = "训练 " + train + " 张，独立测试 " + test.n + " 张。直接识别正确 " +
     test.acceptedCorrect + " 张、错误 " + test.acceptedIncorrect + " 张、待复核 " + test.review +
-    " 张。测试照片每张对应一种物品。";
+    " 张。";
+  if (addedTest) {
+    const added = document.createElement("p");
+    added.textContent = "新增 " + addedLabels.length + " 类，留出 " + addedTest.n + " 张。直接正确 " +
+      addedTest.acceptedCorrect + " 张、错误 " + addedTest.acceptedIncorrect + " 张、待复核 " + addedTest.review + " 张。";
+    get("test-summary").after(added);
+  }
 }).catch((error) => {
   console.error(error);
   get("test-summary").textContent = "测试记录未能加载。";
