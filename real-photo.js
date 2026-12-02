@@ -20,21 +20,22 @@ async function json(url) {
 }
 
 const version = new URLSearchParams(location.search).get("model");
-const earlierFolders = new Map([["v1", "./real-photo-data/"], ["v2", "./real-photo-data-v2/"]]);
-const dataFolder = earlierFolders.get(version) ?? "./real-photo-data-v3/";
+const earlierFolders = new Map([
+  ["v1", "./real-photo-data/"], ["v2", "./real-photo-data-v2/"], ["v3", "./real-photo-data-v3/"]
+]);
+const dataFolder = earlierFolders.get(version) ?? "./real-photo-data-v4/";
 if (earlierFolders.has(version)) {
   const versionLink = get("version-link");
   versionLink.href = "./real-photo.html";
   versionLink.textContent = "返回最新扩训模型";
-  if (version === "v1") {
-    const secondVersion = get("first-version-link");
-    secondVersion.href = "?model=v2";
-    secondVersion.textContent = "上批 23 类模型";
-  }
 }
 const classifierPromise = json(dataFolder + "model.json").then((model) => {
-  if (model.version !== 1 || model.dimensions !== 1280 || model.labels.length < 3 ||
-      model.weights.length !== model.dimensions * model.labels.length) throw new Error("Invalid photo model.");
+  if (model.version !== 1 || model.dimensions !== 1280 || model.labels.length < 3) throw new Error("Invalid photo model.");
+  const weights = model.type === "kernel" ? model.kernel.weights : model.weights;
+  const rows = model.type === "kernel"
+    ? model.labels.reduce((count, label) => count + model.samples[label].length, 0)
+    : model.dimensions;
+  if (weights.length !== rows * model.labels.length) throw new Error("Invalid photo model weights.");
   get("trained-labels").textContent = "本次训练 " + model.labels.length + " 种：" + model.labels.join("、") + "。";
   return { model, candidates: itemMatcher.compile(model.labels, model.samples) };
 });
@@ -42,13 +43,17 @@ void classifierPromise.catch((error) => {
   console.error(error);
   get("trained-labels").textContent = "无法读取训练类别。";
 });
-void json(dataFolder + "summary.json").then(({ train, test, addedLabels, addedTest, generatedTraining, generatedLabels }) => {
+void json(dataFolder + "summary.json").then(({ train, test, byClass, addedLabels, addedTest, generatedTraining, generatedLabels }) => {
   const generatedNote = generatedTraining
     ? "（其中 " + generatedTraining + " 张为" + generatedLabels.join("、") + "的 AI 生成训练图）"
     : "";
   get("test-summary").textContent = "训练 " + train + " 张" + generatedNote + "，独立实拍测试 " + test.n + " 张。直接识别正确 " +
     test.acceptedCorrect + " 张、错误 " + test.acceptedIncorrect + " 张、待复核 " + test.review +
     " 张。";
+  if (byClass) {
+    const accepted = Object.values(byClass).filter(({ acceptedCorrect }) => acceptedCorrect > 0).length;
+    get("test-summary").textContent += " 其中 " + accepted + " 类至少有一张直接认对。";
+  }
   if (addedTest) {
     const added = document.createElement("p");
     added.textContent = "新增 " + addedLabels.length + " 类，留出 " + addedTest.n + " 张。直接正确 " +
@@ -118,7 +123,7 @@ get("photo-file").addEventListener("change", async (event) => {
     const [{ model, candidates }, featureNet] = await Promise.all([classifierPromise, loadFeatures()]);
     if (request !== revision) return;
     const { label, score, uncertain } = realPhotoModel.predictPhoto(model, candidates, extract(featureNet, image));
-    const candidate = label + " · 模型分数 " + Math.round(score * 100) + "%";
+    const candidate = label + " · 模型分数 " + Math.round(100 * Math.min(1, Math.max(0, score))) + "%";
     setResult(uncertain ? "请人工复核" : "候选：" + label,
       uncertain ? "最高候选为 " + candidate + "。建议重拍或核对物品类别。" : candidate, uncertain ? "warn" : "good");
   } catch (error) {

@@ -8,17 +8,39 @@ const realPhotoModel = (() => {
     return values.map((value) => length > 0 ? value / length : 0);
   }
 
+  function cosine(query, sample) {
+    let dot = 0;
+    for (let i = 0; i < query.length; i++) dot += query[i] * sample[i];
+    return Math.max(0, Math.min(1, dot));
+  }
+
   function similarity(query, samples) {
-    let best = 0;
-    for (const sample of samples) {
-      let dot = 0;
-      for (let i = 0; i < query.length; i++) dot += query[i] * sample[i];
-      best = Math.max(best, dot);
+    return samples.reduce((best, sample) => Math.max(best, cosine(query, sample)), 0);
+  }
+
+  function predictKernel(model, candidates, values) {
+    const { labels, kernel } = model;
+    const vector = normalize(values);
+    const scores = labels.map(() => 0);
+    const nearest = labels.map(() => 0);
+    let offset = 0;
+    for (const [labelIndex, candidate] of candidates.entries()) {
+      for (const sample of candidate.samples) {
+        const value = cosine(vector, sample);
+        const activation = value ** kernel.power + .01;
+        nearest[labelIndex] = Math.max(nearest[labelIndex], value);
+        for (let j = 0; j < scores.length; j++) scores[j] += activation * kernel.weights[offset++];
+      }
     }
-    return Math.min(1, best);
+    const [first, second] = scores.map((_, i) => i).sort((a, b) => scores[b] - scores[a]);
+    const score = scores[first];
+    const uncertain = score < kernel.scoreFloor || score - scores[second] < kernel.marginFloor ||
+      nearest[first] < kernel.similarityFloor;
+    return { label: labels[first], score, similarity: nearest[first], uncertain };
   }
 
   function predictPhoto(model, candidates, values) {
+    if (model.type === "kernel") return predictKernel(model, candidates, values);
     const { labels, weights, bias } = model;
     const vector = normalize(values);
     const scores = [...bias];

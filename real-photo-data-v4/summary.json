@@ -1,0 +1,478 @@
+{
+  "source": "公开真实物体单图，按贡献者划分；单物品照片测试",
+  "classes": 50,
+  "train": 311,
+  "test": {
+    "n": 150,
+    "top1": 65,
+    "acceptedCorrect": 28,
+    "acceptedIncorrect": 2,
+    "review": 120
+  },
+  "byClass": {
+    "剪刀": {
+      "train": 5,
+      "n": 3,
+      "top1": 3,
+      "acceptedCorrect": 1,
+      "acceptedIncorrect": 0,
+      "review": 2
+    },
+    "螺丝刀": {
+      "train": 6,
+      "n": 3,
+      "top1": 0,
+      "acceptedCorrect": 0,
+      "acceptedIncorrect": 0,
+      "review": 3
+    },
+    "橡皮": {
+      "train": 4,
+      "n": 2,
+      "top1": 0,
+      "acceptedCorrect": 0,
+      "acceptedIncorrect": 0,
+      "review": 2
+    },
+    "卷尺": {
+      "train": 4,
+      "n": 2,
+      "top1": 0,
+      "acceptedCorrect": 0,
+      "acceptedIncorrect": 0,
+      "review": 2
+    },
+    "固体胶": {
+      "train": 4,
+      "n": 2,
+      "top1": 2,
+      "acceptedCorrect": 1,
+      "acceptedIncorrect": 0,
+      "review": 1
+    },
+    "长尾夹": {
+      "train": 4,
+      "n": 2,
+      "top1": 1,
+      "acceptedCorrect": 0,
+      "acceptedIncorrect": 0,
+      "review": 2
+    },
+    "订书机": {
+      "train": 5,
+      "n": 3,
+      "top1": 1,
+      "acceptedCorrect": 1,
+      "acceptedIncorrect": 0,
+      "review": 2
+    },
+    "网线": {
+      "train": 4,
+      "n": 3,
+      "top1": 0,
+      "acceptedCorrect": 0,
+      "acceptedIncorrect": 0,
+      "review": 3
+    },
+    "短直尺": {
+      "train": 4,
+      "n": 3,
+      "top1": 0,
+      "acceptedCorrect": 0,
+      "acceptedIncorrect": 0,
+      "review": 3
+    },
+    "手电筒": {
+      "train": 4,
+      "n": 2,
+      "top1": 0,
+      "acceptedCorrect": 0,
+      "acceptedIncorrect": 0,
+      "review": 2
+    },
+    "鼠标": {
+      "train": 19,
+      "n": 3,
+      "top1": 3,
+      "acceptedCorrect": 3,
+      "acceptedIncorrect": 0,
+      "review": 0
+    },
+    "骰子": {
+      "train": 12,
+      "n": 3,
+      "top1": 2,
+      "acceptedCorrect": 1,
+      "acceptedIncorrect": 0,
+      "review": 2
+    },
+    "耳机": {
+      "train": 5,
+      "n": 3,
+      "top1": 2,
+      "acceptedCorrect": 0,
+      "acceptedIncorrect": 0,
+      "review": 3
+    },
+    "钢笔": {
+      "train": 5,
+      "n": 3,
+      "top1": 0,
+      "acceptedCorrect": 0,
+      "acceptedIncorrect": 0,
+      "review": 3
+    },
+    "镊子": {
+      "train": 6,
+      "n": 3,
+      "top1": 0,
+      "acceptedCorrect": 0,
+      "acceptedIncorrect": 0,
+      "review": 3
+    },
+    "游标卡尺": {
+      "train": 8,
+      "n": 3,
+      "top1": 2,
+      "acceptedCorrect": 1,
+      "acceptedIncorrect": 0,
+      "review": 2
+    },
+    "活动扳手": {
+      "train": 6,
+      "n": 3,
+      "top1": 2,
+      "acceptedCorrect": 1,
+      "acceptedIncorrect": 0,
+      "review": 2
+    },
+    "U 盘": {
+      "train": 9,
+      "n": 3,
+      "top1": 1,
+      "acceptedCorrect": 1,
+      "acceptedIncorrect": 0,
+      "review": 2
+    },
+    "万用表": {
+      "train": 6,
+      "n": 6,
+      "top1": 5,
+      "acceptedCorrect": 4,
+      "acceptedIncorrect": 0,
+      "review": 2
+    },
+    "面包板": {
+      "train": 7,
+      "n": 3,
+      "top1": 2,
+      "acceptedCorrect": 1,
+      "acceptedIncorrect": 0,
+      "review": 2
+    },
+    "信封": {
+      "train": 5,
+      "n": 3,
+      "top1": 3,
+      "acceptedCorrect": 1,
+      "acceptedIncorrect": 0,
+      "review": 2
+    },
+    "电解电容": {
+      "train": 4,
+      "n": 3,
+      "top1": 0,
+      "acceptedCorrect": 0,
+      "acceptedIncorrect": 0,
+      "review": 3
+    },
+    "绝缘胶带": {
+      "train": 5,
+      "n": 3,
+      "top1": 2,
+      "acceptedCorrect": 0,
+      "acceptedIncorrect": 0,
+      "review": 3
+    },
+    "回形针": {
+      "train": 12,
+      "n": 3,
+      "top1": 2,
+      "acceptedCorrect": 2,
+      "acceptedIncorrect": 0,
+      "review": 1
+    },
+    "打孔器": {
+      "train": 6,
+      "n": 3,
+      "top1": 1,
+      "acceptedCorrect": 0,
+      "acceptedIncorrect": 0,
+      "review": 3
+    },
+    "电阻": {
+      "train": 4,
+      "n": 3,
+      "top1": 1,
+      "acceptedCorrect": 1,
+      "acceptedIncorrect": 0,
+      "review": 2
+    },
+    "陶瓷电容": {
+      "train": 4,
+      "n": 5,
+      "top1": 0,
+      "acceptedCorrect": 0,
+      "acceptedIncorrect": 0,
+      "review": 5
+    },
+    "剥线钳": {
+      "train": 12,
+      "n": 3,
+      "top1": 1,
+      "acceptedCorrect": 0,
+      "acceptedIncorrect": 0,
+      "review": 3
+    },
+    "斜口钳": {
+      "train": 6,
+      "n": 3,
+      "top1": 2,
+      "acceptedCorrect": 0,
+      "acceptedIncorrect": 0,
+      "review": 3
+    },
+    "三角尺": {
+      "train": 4,
+      "n": 3,
+      "top1": 3,
+      "acceptedCorrect": 2,
+      "acceptedIncorrect": 0,
+      "review": 1
+    },
+    "纸胶带": {
+      "train": 4,
+      "n": 4,
+      "top1": 1,
+      "acceptedCorrect": 0,
+      "acceptedIncorrect": 0,
+      "review": 4
+    },
+    "磁铁": {
+      "train": 5,
+      "n": 3,
+      "top1": 2,
+      "acceptedCorrect": 1,
+      "acceptedIncorrect": 0,
+      "review": 2
+    },
+    "棉签": {
+      "train": 4,
+      "n": 3,
+      "top1": 0,
+      "acceptedCorrect": 0,
+      "acceptedIncorrect": 1,
+      "review": 2
+    },
+    "钥匙": {
+      "train": 4,
+      "n": 3,
+      "top1": 0,
+      "acceptedCorrect": 0,
+      "acceptedIncorrect": 0,
+      "review": 3
+    },
+    "塑料漏斗": {
+      "train": 5,
+      "n": 3,
+      "top1": 3,
+      "acceptedCorrect": 1,
+      "acceptedIncorrect": 0,
+      "review": 2
+    },
+    "自动铅笔": {
+      "train": 6,
+      "n": 3,
+      "top1": 0,
+      "acceptedCorrect": 0,
+      "acceptedIncorrect": 0,
+      "review": 3
+    },
+    "圆珠笔": {
+      "train": 12,
+      "n": 3,
+      "top1": 1,
+      "acceptedCorrect": 0,
+      "acceptedIncorrect": 0,
+      "review": 3
+    },
+    "铅笔": {
+      "train": 4,
+      "n": 2,
+      "top1": 0,
+      "acceptedCorrect": 0,
+      "acceptedIncorrect": 0,
+      "review": 2
+    },
+    "荧光笔": {
+      "train": 9,
+      "n": 4,
+      "top1": 3,
+      "acceptedCorrect": 1,
+      "acceptedIncorrect": 0,
+      "review": 3
+    },
+    "油性记号笔": {
+      "train": 8,
+      "n": 3,
+      "top1": 1,
+      "acceptedCorrect": 0,
+      "acceptedIncorrect": 0,
+      "review": 3
+    },
+    "水平尺": {
+      "train": 8,
+      "n": 3,
+      "top1": 2,
+      "acceptedCorrect": 0,
+      "acceptedIncorrect": 0,
+      "review": 3
+    },
+    "内六角扳手": {
+      "train": 6,
+      "n": 3,
+      "top1": 0,
+      "acceptedCorrect": 0,
+      "acceptedIncorrect": 0,
+      "review": 3
+    },
+    "尖嘴钳": {
+      "train": 6,
+      "n": 3,
+      "top1": 1,
+      "acceptedCorrect": 0,
+      "acceptedIncorrect": 0,
+      "review": 3
+    },
+    "螺钉": {
+      "train": 4,
+      "n": 2,
+      "top1": 2,
+      "acceptedCorrect": 1,
+      "acceptedIncorrect": 0,
+      "review": 1
+    },
+    "存储卡": {
+      "train": 8,
+      "n": 3,
+      "top1": 2,
+      "acceptedCorrect": 2,
+      "acceptedIncorrect": 0,
+      "review": 1
+    },
+    "读卡器": {
+      "train": 7,
+      "n": 3,
+      "top1": 0,
+      "acceptedCorrect": 0,
+      "acceptedIncorrect": 0,
+      "review": 3
+    },
+    "HDMI 线": {
+      "train": 4,
+      "n": 3,
+      "top1": 2,
+      "acceptedCorrect": 0,
+      "acceptedIncorrect": 0,
+      "review": 3
+    },
+    "棋子": {
+      "train": 9,
+      "n": 3,
+      "top1": 2,
+      "acceptedCorrect": 1,
+      "acceptedIncorrect": 0,
+      "review": 2
+    },
+    "六角螺母": {
+      "train": 5,
+      "n": 3,
+      "top1": 1,
+      "acceptedCorrect": 0,
+      "acceptedIncorrect": 0,
+      "review": 3
+    },
+    "圆规": {
+      "train": 4,
+      "n": 3,
+      "top1": 1,
+      "acceptedCorrect": 0,
+      "acceptedIncorrect": 1,
+      "review": 2
+    }
+  },
+  "previousTest": {
+    "n": 106,
+    "top1": 47,
+    "acceptedCorrect": 23,
+    "acceptedIncorrect": 1,
+    "review": 82
+  },
+  "addedTest": {
+    "n": 44,
+    "top1": 18,
+    "acceptedCorrect": 5,
+    "acceptedIncorrect": 1,
+    "review": 38
+  },
+  "addedLabels": [
+    "自动铅笔",
+    "圆珠笔",
+    "铅笔",
+    "荧光笔",
+    "油性记号笔",
+    "水平尺",
+    "内六角扳手",
+    "尖嘴钳",
+    "螺钉",
+    "存储卡",
+    "读卡器",
+    "HDMI 线",
+    "棋子",
+    "六角螺母",
+    "圆规"
+  ],
+  "addedTrain": 100,
+  "baselineTest": {
+    "n": 106,
+    "top1": 57,
+    "acceptedCorrect": 19,
+    "acceptedIncorrect": 1,
+    "review": 86
+  },
+  "generatedTraining": 11,
+  "generatedLabels": [
+    "剥线钳"
+  ],
+  "labelsWithoutRealTest": [],
+  "modelType": "Ridge classifier over cosine kernel",
+  "calibration": {
+    "trainingImages": 311,
+    "groupedFolds": 4,
+    "correctTop1": 119,
+    "acceptedCorrect": 47,
+    "accepted": 54,
+    "scoreFloor": 0.4,
+    "marginFloor": 0.2,
+    "similarityFloor": 0.4,
+    "power": 2,
+    "lambda": 0.015
+  },
+  "alternativeLinearTest": {
+    "n": 150,
+    "top1": 72,
+    "acceptedCorrect": 13,
+    "acceptedIncorrect": 1,
+    "review": 136
+  }
+}
