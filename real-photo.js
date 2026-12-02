@@ -19,12 +19,18 @@ async function json(url) {
   return response.json();
 }
 
-const firstModel = new URLSearchParams(location.search).get("model") === "v1";
-const dataFolder = firstModel ? "./real-photo-data/" : "./real-photo-data-v2/";
-if (firstModel) {
+const version = new URLSearchParams(location.search).get("model");
+const earlierFolders = new Map([["v1", "./real-photo-data/"], ["v2", "./real-photo-data-v2/"]]);
+const dataFolder = earlierFolders.get(version) ?? "./real-photo-data-v3/";
+if (earlierFolders.has(version)) {
   const versionLink = get("version-link");
   versionLink.href = "./real-photo.html";
-  versionLink.textContent = "返回扩训模型";
+  versionLink.textContent = "返回最新扩训模型";
+  if (version === "v1") {
+    const secondVersion = get("first-version-link");
+    secondVersion.href = "?model=v2";
+    secondVersion.textContent = "上批 23 类模型";
+  }
 }
 const classifierPromise = json(dataFolder + "model.json").then((model) => {
   if (model.version !== 1 || model.dimensions !== 1280 || model.labels.length < 3 ||
@@ -36,8 +42,11 @@ void classifierPromise.catch((error) => {
   console.error(error);
   get("trained-labels").textContent = "无法读取训练类别。";
 });
-void json(dataFolder + "summary.json").then(({ train, test, addedLabels, addedTest }) => {
-  get("test-summary").textContent = "训练 " + train + " 张，独立测试 " + test.n + " 张。直接识别正确 " +
+void json(dataFolder + "summary.json").then(({ train, test, addedLabels, addedTest, generatedTraining, generatedLabels }) => {
+  const generatedNote = generatedTraining
+    ? "（其中 " + generatedTraining + " 张为" + generatedLabels.join("、") + "的 AI 生成训练图）"
+    : "";
+  get("test-summary").textContent = "训练 " + train + " 张" + generatedNote + "，独立实拍测试 " + test.n + " 张。直接识别正确 " +
     test.acceptedCorrect + " 张、错误 " + test.acceptedIncorrect + " 张、待复核 " + test.review +
     " 张。";
   if (addedTest) {
