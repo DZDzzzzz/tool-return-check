@@ -14,7 +14,7 @@ const state = { photo: null, crop: null, request: 0, revision: 0, check: 0, load
 const inputCanvas = document.createElement("canvas");
 const inputContext = inputCanvas.getContext("2d");
 let modelPromise;
-let autoModelPromise;
+const autoClassifiers = new Map();
 let activeDrag;
 
 function updateButtons() {
@@ -196,7 +196,7 @@ for (const handle of document.querySelectorAll(".handle")) {
   });
 }
 
-function preprocessSlot(image, region, imageSize) {
+function drawSlot(image, region, imageSize) {
   const [left, top, right, bottom] = region;
   // Exclude the divider and paper edge, matching the training crops.
   const inset = .012;
@@ -218,7 +218,11 @@ function preprocessSlot(image, region, imageSize) {
   inputContext.fillRect(0, 0, imageSize, imageSize);
   inputContext.drawImage(image, sourceX, sourceY, sourceWidth, sourceHeight,
     (imageSize - width) / 2, (imageSize - height) / 2, width, height);
-  return tf.browser.fromPixels(inputCanvas).toFloat().div(127).sub(1).expandDims(0);
+  return inputCanvas;
+}
+
+function preprocessSlot(image, region, imageSize) {
+  return tf.browser.fromPixels(drawSlot(image, region, imageSize)).toFloat().div(127).sub(1).expandDims(0);
 }
 
 function predictSlot(model, image, region) {
@@ -247,33 +251,35 @@ function renderResult(title, detail, tone = "idle", predictions, cards, mode) {
     card.querySelector("p").textContent = prediction ?
       (prediction.label === "未确认" ? "未找到把握足够的物品样本" :
         (status.status === "待复核" ? "候选 " : "识别到 ") + prediction.label + " · " +
-        (prediction.blank ? "浅色空格" : (mode === "reference" ? "相似度 " : mode === "model" ? "模型分数 " : "") +
+        (prediction.blank ? "浅色空格" : prediction.corroborated ? "两种模型一致" :
+          (mode === "reference" ? "相似度 " : mode === "model" ? "模型分数 " : "") +
         Math.round(Math.max(0, Math.min(1, prediction.score)) * 100) + "%")) :
       "等待识别";
   }
 }
 
-function loadAutoModel() {
-  if (!autoModelPromise) {
-    autoModelPromise = fetch("./real-photo-data-v4/model.json").then((response) => {
+function loadAutoModel(version = "v6") {
+  if (!autoClassifiers.has(version)) {
+    const load = fetch("./real-photo-data-" + version + "/model.json").then((response) => {
       if (!response.ok) throw new Error("50-class model could not load.");
       return response.json();
     }).then((bank) => boardVision.makeClassifier(bank, itemMatcher, realPhotoModel)).catch((error) => {
-      autoModelPromise = null;
+      autoClassifiers.delete(version);
       throw error;
     });
+    autoClassifiers.set(version, load);
   }
-  return autoModelPromise;
+  return autoClassifiers.get(version);
 }
 
-function predictAutoSlot(classifier, model, image, region) {
-  return tf.tidy(() => {
-    const input = preprocessSlot(image, region, model.imageSize);
-    return classifier.classify({
-      pixels: inputContext.getImageData(0, 0, model.imageSize, model.imageSize).data,
-      size: model.imageSize,
-      features: () => Array.from(model.network.layers[0].predict(input).dataSync())
-    });
+async function predictAutoSlot(classifier, extract, image, region) {
+  const size = clipVision.size;
+  drawSlot(image, region, size);
+  const pixels = inputContext.getImageData(0, 0, size, size).data;
+  const prediction = await classifier.classifyAsync({ pixels, size, features: () => extract(pixels) });
+  return realPhotoModel.confirmWithPrevious(prediction, classifier.minimumSimilarity, async () => {
+    const [legacy, network] = await Promise.all([loadAutoModel("v4"), loadModel()]);
+    return legacy.classify({ pixels, size, features: () => extractFeatures(network, image, region) });
   });
 }
 
@@ -294,28 +300,35 @@ async function verify(replace = false) {
   const regions = getRegions(state.crop);
   state.checking = true;
   updateButtons();
-  renderResult("正在核验", "正在识别四个格子。");
+  const usingAuto = profile?.mode === "model";
+  renderResult("正在核验", usingAuto && !autoClassifiers.has("v6") ? "正在加载模型，首次核验需要下载模型文件。" : "正在识别四个格子。");
   try {
-    const [model, automatic] = await Promise.all([
-      loadModel(), profile?.mode === "model" ? loadAutoModel() : null
-    ]);
+    const [automatic, featureNet] = await (usingAuto
+      ? Promise.all([loadAutoModel(), clipVision.load()])
+      : Promise.all([null, loadModel()]));
     await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
-    if (revision !== state.revision) return;
+    if (revision !== state.revision || check !== state.check) return;
+    if (usingAuto) {
+      ui["model-status"].textContent = "模型已就绪";
+      ui["model-status"].dataset.tone = "good";
+    }
     const unsupported = automatic ? profile.expected.filter((name) => !automatic.labels.has(name)) : [];
     if (unsupported.length) {
       renderResult("方案有未训练类别", unsupported.join("、") + "不可用于核验，请刷新页面并修改板位。", "warn");
       return;
     }
-    const predictions = regions.map((region) => {
-      if (automatic) return predictAutoSlot(automatic, model, image, region);
-      if (profile) return custom.classify(extractFeatures(model, image, region), profile.candidates);
-      return predictSlot(model, image, region);
-    });
+    const predictions = [];
+    for (const region of regions) {
+      if (automatic) predictions.push(await predictAutoSlot(automatic, featureNet, image, region));
+      else if (profile) predictions.push(custom.classify(extractFeatures(featureNet, image, region), profile.candidates));
+      else predictions.push(predictSlot(featureNet, image, region));
+      if (revision !== state.revision || check !== state.check) return;
+    }
     const { title, detail, tone, cards } = evaluate(predictions, profile?.expected, { allowForeign: !!automatic });
     renderResult(title, detail, tone, predictions, cards, profile?.mode);
   } catch (error) {
     console.error(error);
-    if (revision === state.revision) {
+    if (revision === state.revision && check === state.check) {
       renderResult("核验失败", "请确认页面和模型文件已完整载入，再点击核验工具。", "bad");
     }
   } finally {

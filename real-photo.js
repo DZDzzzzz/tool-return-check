@@ -6,6 +6,7 @@ const preview = get("photo");
 let currentUrl;
 let revision = 0;
 let featurePromise;
+let previousClassifierPromise;
 
 function setResult(title, detail, tone = "idle") {
   get("result-label").textContent = title;
@@ -21,23 +22,31 @@ async function json(url) {
 
 const version = new URLSearchParams(location.search).get("model");
 const earlierFolders = new Map([
-  ["v1", "./real-photo-data/"], ["v2", "./real-photo-data-v2/"], ["v3", "./real-photo-data-v3/"]
+  ["v1", "./real-photo-data/"], ["v2", "./real-photo-data-v2/"], ["v3", "./real-photo-data-v3/"],
+  ["v4", "./real-photo-data-v4/"]
 ]);
-const dataFolder = earlierFolders.get(version) ?? "./real-photo-data-v4/";
-if (earlierFolders.has(version)) {
+const previousFolder = earlierFolders.get(version);
+const dataFolder = previousFolder ?? "./real-photo-data-v6/";
+if (previousFolder) {
   const versionLink = get("version-link");
   versionLink.href = "./real-photo.html";
   versionLink.textContent = "返回最新扩训模型";
 }
-const classifierPromise = json(dataFolder + "model.json").then((model) => {
+async function loadClassifier(folder) {
+  const model = await json(folder + "model.json");
   if (model.version !== 1 || model.dimensions !== 1280 || model.labels.length < 3) throw new Error("Invalid photo model.");
   const weights = model.type === "kernel" ? model.kernel.weights : model.weights;
   const rows = model.type === "kernel"
     ? model.labels.reduce((count, label) => count + model.samples[label].length, 0)
     : model.dimensions;
   if (weights.length !== rows * model.labels.length) throw new Error("Invalid photo model weights.");
-  get("trained-labels").textContent = "本次训练 " + model.labels.length + " 种：" + model.labels.join("、") + "。";
   return { model, candidates: itemMatcher.compile(model.labels, model.samples) };
+}
+
+const classifierPromise = loadClassifier(dataFolder).then((classifier) => {
+  const { labels } = classifier.model;
+  get("trained-labels").textContent = "本次训练 " + labels.length + " 种：" + labels.join("、") + "。";
+  return classifier;
 });
 void classifierPromise.catch((error) => {
   console.error(error);
@@ -81,7 +90,7 @@ function loadFeatures() {
   return featurePromise;
 }
 
-function extract(network, img) {
+function drawPhoto(img) {
   const size = 224;
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = size;
@@ -95,9 +104,26 @@ function extract(network, img) {
   context.fillStyle = "rgb(" + r + "," + g + "," + b + ")";
   context.fillRect(0, 0, size, size);
   context.drawImage(img, Math.floor((size - width) / 2), Math.floor((size - height) / 2), width, height);
+  return canvas;
+}
+
+function extractPrevious(network, canvas) {
   return tf.tidy(() => {
     const input = tf.browser.fromPixels(canvas).toFloat().div(127).sub(1).expandDims(0);
     return Array.from(network.predict(input).dataSync());
+  });
+}
+
+async function confirmPrediction(prediction, model, canvas) {
+  return realPhotoModel.confirmWithPrevious(prediction, model.kernel.similarityFloor, async () => {
+    if (!previousClassifierPromise) {
+      previousClassifierPromise = loadClassifier(earlierFolders.get("v4")).catch((error) => {
+        previousClassifierPromise = null;
+        throw error;
+      });
+    }
+    const [previous, network] = await Promise.all([previousClassifierPromise, loadFeatures()]);
+    return realPhotoModel.predictPhoto(previous.model, previous.candidates, extractPrevious(network, canvas));
   });
 }
 
@@ -110,7 +136,7 @@ get("photo-file").addEventListener("change", async (event) => {
   const url = URL.createObjectURL(file);
   const image = new Image();
   image.src = url;
-  setResult("正在识别", "读取照片和识别模型。");
+  setResult("正在识别", previousFolder ? "读取照片和识别模型。" : "首次识别需要下载模型文件。");
   try {
     await image.decode();
     if (request !== revision) return;
@@ -120,10 +146,19 @@ get("photo-file").addEventListener("change", async (event) => {
     get("photo-frame").style.setProperty("--ratio", image.naturalWidth / image.naturalHeight);
     get("photo-frame").hidden = false;
     get("placeholder").hidden = true;
-    const [{ model, candidates }, featureNet] = await Promise.all([classifierPromise, loadFeatures()]);
+    const [{ model, candidates }, featureNet] = await Promise.all([
+      classifierPromise, previousFolder ? loadFeatures() : clipVision.load()
+    ]);
     if (request !== revision) return;
-    const { label, score, uncertain } = realPhotoModel.predictPhoto(model, candidates, extract(featureNet, image));
-    const candidate = label + " · 模型分数 " + Math.round(100 * Math.min(1, Math.max(0, score))) + "%";
+    const canvas = drawPhoto(image);
+    const vector = previousFolder ? extractPrevious(featureNet, canvas) :
+      await featureNet(canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height).data);
+    if (request !== revision) return;
+    const prediction = realPhotoModel.predictPhoto(model, candidates, vector);
+    const { label, score, uncertain, corroborated } = previousFolder ? prediction : await confirmPrediction(prediction, model, canvas);
+    if (request !== revision) return;
+    const candidate = label + (corroborated ? " · 两种模型一致" :
+      " · 模型分数 " + Math.round(100 * Math.min(1, Math.max(0, score))) + "%");
     setResult(uncertain ? "请人工复核" : "候选：" + label,
       uncertain ? "最高候选为 " + candidate + "。建议重拍或核对物品类别。" : candidate, uncertain ? "warn" : "good");
   } catch (error) {

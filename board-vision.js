@@ -75,13 +75,16 @@ const boardVision = (() => {
       throw new Error("Unexpected board classifier.");
     }
     const candidates = matcher.compile(bank.labels, bank.samples);
+    const isBlank = (slot) => blankSlot(slot.pixels, slot.size, slot.size);
+    const empty = { label: "空格", score: 1, uncertain: false, blank: true };
     return {
       labels: new Set(bank.labels),
+      minimumSimilarity: bank.kernel.similarityFloor,
       classify(slot) {
-        if (blankSlot(slot.pixels, slot.size, slot.size)) {
-          return { label: "空格", score: 1, uncertain: false, blank: true };
-        }
-        return model.predictPhoto(bank, candidates, slot.features());
+        return isBlank(slot) ? empty : model.predictPhoto(bank, candidates, slot.features());
+      },
+      async classifyAsync(slot) {
+        return isBlank(slot) ? empty : model.predictPhoto(bank, candidates, await slot.features());
       }
     };
   }

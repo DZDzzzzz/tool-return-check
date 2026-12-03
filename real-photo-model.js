@@ -59,7 +59,20 @@ const realPhotoModel = (() => {
     return { label: first.label, score: first.score, similarity: nearest, uncertain };
   }
 
-  return { predictPhoto, normalize, scale };
+  async function confirmWithPrevious(prediction, similarityFloor, getPrevious) {
+    if (!prediction.uncertain || prediction.similarity < similarityFloor) return prediction;
+    try {
+      const previous = await getPrevious();
+      if (!previous.uncertain && previous.label === prediction.label) {
+        return { ...prediction, uncertain: false, corroborated: true };
+      }
+    } catch (error) {
+      console.warn("Secondary prediction is unavailable.", error);
+    }
+    return prediction;
+  }
+
+  return { predictPhoto, confirmWithPrevious, normalize, scale };
 })();
 
 if (typeof module === "object") module.exports = realPhotoModel;
