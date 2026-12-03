@@ -280,6 +280,10 @@ function predictAutoSlot(classifier, model, image, region) {
 async function verify(replace = false) {
   if (!state.photo || state.loading || (state.checking && !replace)) return;
   const profile = custom?.getProfile();
+  if (profile?.needsLayout) {
+    renderResult("请先保存板位", "为未设置的格子选择已训练的物品，再保存板位。", "warn");
+    return;
+  }
   if (profile?.missing.length) {
     renderResult("请先录入参考样本", "待录入：" + profile.missing.join("、") + "。", "warn");
     return;
@@ -299,7 +303,7 @@ async function verify(replace = false) {
     if (revision !== state.revision) return;
     const unsupported = automatic ? profile.expected.filter((name) => !automatic.labels.has(name)) : [];
     if (unsupported.length) {
-      renderResult("方案有未训练类别", unsupported.join("、") + "请使用参考照匹配，或修改板位。", "warn");
+      renderResult("方案有未训练类别", unsupported.join("、") + "不可用于核验，请刷新页面并修改板位。", "warn");
       return;
     }
     const predictions = regions.map((region) => {
@@ -348,7 +352,7 @@ if (custom) {
     resetResult: (names) => {
       state.revision++;
       for (const [i, slot] of slotIds.entries()) {
-        ui["result-" + slot.toLowerCase()].querySelector("h3").textContent = names[i] + "位置";
+        ui["result-" + slot.toLowerCase()].querySelector("h3").textContent = names[i] ? names[i] + "位置" : "未设置板位";
       }
       const reference = custom.getProfile().mode === "reference";
       renderResult("等待核验", reference ? "录入当前四种物品和空格的参考样本，再上传收纳板照片核验。" :

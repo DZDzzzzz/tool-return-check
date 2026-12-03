@@ -5,7 +5,7 @@ const customLayout = (() => {
   const { maxSamples, pack, isPacked, compile, classify } = itemMatcher;
   const storageKey = "tool-return-reference-v1";
   const labels = [...itemLibrary, empty];
-  const known = new Set(labels);
+  const known = new Set(itemLibrary);
   const el = (id) => document.getElementById(id);
   let binding;
   let pending = false;
@@ -15,9 +15,9 @@ const customLayout = (() => {
     const raw = localStorage.getItem(storageKey);
     if (!raw) return { expected: [...defaults], samples: {} };
     const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed?.expected) || !parsed.samples || new Set(parsed.expected).size !== slots.length ||
-        parsed.expected.length !== slots.length ||
-        !parsed.expected.every((label) => known.has(label) && label !== empty)) {
+    if (!Array.isArray(parsed?.expected) || !parsed.samples || parsed.expected.length !== slots.length ||
+        parsed.expected.some((label, index) => typeof label !== "string" ||
+          (label !== "" && parsed.expected.indexOf(label) !== index))) {
       throw new Error("Invalid saved layout.");
     }
     const samples = {};
@@ -25,7 +25,7 @@ const customLayout = (() => {
       const saved = parsed.samples[label];
       if (Array.isArray(saved) && saved.length <= maxSamples && saved.every(isPacked)) samples[label] = saved;
     }
-    return { expected: parsed.expected, samples };
+    return { expected: parsed.expected.map((label) => known.has(label) ? label : ""), samples };
   }
 
   function commit(update) {
@@ -59,6 +59,10 @@ const customLayout = (() => {
     for (const id of ["reference-file-button", "sample-from-board"]) el(id).disabled = pending || count >= maxSamples;
     el("remove-reference").disabled = pending || count === 0;
 
+    if (workspace.expected.includes("")) {
+      el("profile-status").textContent = "选齐四格并保存板位后即可核验。";
+      return;
+    }
     const entries = [...workspace.expected, empty];
     const missing = entries.filter((name) => !workspace.samples[name]?.length);
     if (el("verify-mode").value === "model") {
@@ -99,8 +103,10 @@ const customLayout = (() => {
     el("library-count").textContent = "显示 " + count + " 种，共 " + itemLibrary.length + " 种";
   }
 
-  function render() {
+  function render(message = "") {
     for (const [index, id] of slots.entries()) el("layout-" + id).value = workspace.expected[index];
+    el("layout-message").textContent = workspace.expected.includes("")
+      ? "原方案含已移除物品，请重新选择空缺板位。" : message;
     binding.resetResult(workspace.expected);
     renderSamples();
     renderLibrary();
@@ -134,7 +140,9 @@ const customLayout = (() => {
 
   function getProfile() {
     const expected = [...workspace.expected];
-    if (el("verify-mode").value === "model") return { expected, mode: "model", missing: [] };
+    const mode = el("verify-mode").value;
+    const needsLayout = expected.includes("");
+    if (needsLayout || mode === "model") return { expected, mode, needsLayout, missing: [] };
     const targets = [...expected, empty];
     const missing = targets.filter((name) => !workspace.samples[name]?.length);
     const candidates = missing.length ? [] : compile(targets, workspace.samples);
@@ -149,7 +157,11 @@ const customLayout = (() => {
       console.error(error);
       showStatus("无法读取已保存的方案，请检查浏览器本地存储。", true);
     }
-    for (const [index, id] of slots.entries()) fillSelect(el("layout-" + id), itemGroups, workspace.expected[index]);
+    for (const [index, id] of slots.entries()) {
+      const select = el("layout-" + id);
+      select.append(new Option("请选择物品", ""));
+      fillSelect(select, itemGroups, workspace.expected[index]);
+    }
     fillSelect(el("reference-item"), [{ name: "收纳板", items: [empty] }, ...itemGroups], defaults[0]);
     for (const { name } of itemGroups) el("category-filter").append(new Option(name, name));
     el("item-search").addEventListener("input", renderLibrary);
@@ -163,14 +175,13 @@ const customLayout = (() => {
     el("layout-form").addEventListener("submit", (event) => {
       event.preventDefault();
       const desired = slots.map((id) => el("layout-" + id).value);
-      if (new Set(desired).size !== slots.length) {
+      if (desired.some((label) => !known.has(label)) || new Set(desired).size !== slots.length) {
         el("layout-message").textContent = "请选择四种不同物品。";
         return;
       }
       try {
         commit((data) => { data.expected = desired; });
-        el("layout-message").textContent = "新方案已保存。";
-        render();
+        render("新方案已保存。");
       } catch (error) {
         console.error(error);
         el("layout-message").textContent = "方案保存失败，请检查浏览器本地存储。";
