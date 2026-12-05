@@ -10,18 +10,21 @@ const exampleButtons = [...document.querySelectorAll(".example")];
 const { tools: expected, slots: slotIds, empty, rankPrediction, evaluate, getRegions } = fourRules;
 const examples = fourExamples;
 const custom = typeof customLayout === "undefined" ? null : customLayout;
+const reviewForm = byId("review-form");
 const state = { photo: null, crop: null, request: 0, revision: 0, check: 0, loading: false, checking: false };
 const inputCanvas = document.createElement("canvas");
 const inputContext = inputCanvas.getContext("2d");
 let modelPromise;
 const autoClassifiers = new Map();
 let activeDrag;
+let reviewRun;
 
 function updateButtons() {
   ui.verify.disabled = !state.photo || state.loading || state.checking;
   ui.verify.textContent = state.checking ? "正在核验" : "核验工具";
   ui.reset.disabled = !state.photo || state.loading;
   ui.viewer.setAttribute("aria-busy", String(state.loading));
+  if (reviewForm) byId("review-start").disabled = !state.photo || state.loading;
 }
 
 function loadModel() {
@@ -236,7 +239,17 @@ function extractFeatures(model, image, region) {
   return tf.tidy(() => Array.from(network.layers[0].predict(preprocessSlot(image, region, imageSize)).dataSync()));
 }
 
+function resetReview() {
+  if (!reviewForm) return;
+  reviewRun = undefined;
+  reviewForm.hidden = true;
+  byId("review-start").setAttribute("aria-expanded", "false");
+  byId("review-undo").disabled = true;
+  byId("review-fields").replaceChildren();
+}
+
 function renderResult(title, detail, tone = "idle", predictions, cards, mode) {
+  if (!predictions) resetReview();
   ui["summary-label"].textContent = title;
   ui["summary-detail"].textContent = detail;
   ui.summary.dataset.tone = tone;
@@ -248,7 +261,8 @@ function renderResult(title, detail, tone = "idle", predictions, cards, mode) {
     ui["overlay-" + slot].dataset.tone = status.tone;
     card.dataset.tone = status.tone;
     card.querySelector(".slot-status").textContent = status.status;
-    card.querySelector("p").textContent = prediction ?
+    card.querySelector("p").textContent = prediction?.manual ?
+      (prediction.uncertain ? "人工标记：无法确认" : "人工确认：" + prediction.label) : prediction ?
       (prediction.label === "未确认" ? "未找到把握足够的物品样本" :
         (status.status === "待复核" ? "候选 " : "识别到 ") + prediction.label + " · " +
         (prediction.blank ? "浅色空格" : prediction.corroborated ? "两种模型一致" :
@@ -256,6 +270,66 @@ function renderResult(title, detail, tone = "idle", predictions, cards, mode) {
         Math.round(Math.max(0, Math.min(1, prediction.score)) * 100) + "%")) :
       "等待识别";
   }
+}
+
+function showBoardVerdict(predictions, expected, mode) {
+  const { title, detail, tone, cards } = evaluate(predictions, expected, { allowForeign: mode === "model" });
+  const reviewed = slotIds.filter((_, i) => predictions[i].manual);
+  const reviewNote = reviewed.length ? "已人工复核 " + reviewed.join("、") + " 格。" : "";
+  const heading = reviewed.length && title === "全部归位" ? "人工复核后全部归位" : title;
+  renderResult(heading, reviewNote + detail, tone, predictions, cards, mode);
+}
+
+function openReview() {
+  const profile = custom.getProfile();
+  if (profile.needsLayout) {
+    renderResult("请先保存板位", "为未设置的格子选择物品，再保存板位。", "warn");
+    return;
+  }
+  if (!reviewRun) {
+    // An unfinished model check must never overwrite the review of this photo.
+    state.check++;
+    state.checking = false;
+    updateButtons();
+    const predictions = slotIds.map(() => ({ label: fourRules.unknown, uncertain: true }));
+    reviewRun = { predictions, expected: profile.expected, mode: profile.mode, hasModelResult: false };
+    showBoardVerdict(predictions, profile.expected, profile.mode);
+  }
+  const fields = byId("review-fields");
+  if (!fields.childElementCount) {
+    for (const slot of slotIds) {
+      const label = document.createElement("label");
+      const select = document.createElement("select");
+      label.textContent = slot + " 格实际物品";
+      select.append(new Option(reviewRun.hasModelResult ? "沿用识别结果" : "暂未选择", ""),
+        new Option(empty), new Option(fourRules.other), new Option("无法确认", fourRules.unknown));
+      const boardItems = document.createElement("optgroup");
+      boardItems.label = "本板物品";
+      for (const item of reviewRun.expected) boardItems.append(new Option(item));
+      select.append(boardItems);
+      for (const group of itemGroups) {
+        const items = group.items.filter((item) => !reviewRun.expected.includes(item));
+        if (!items.length) continue;
+        const options = document.createElement("optgroup");
+        options.label = group.name;
+        for (const item of items) options.append(new Option(item));
+        select.append(options);
+      }
+      label.append(select);
+      fields.append(label);
+    }
+  }
+  reviewForm.hidden = false;
+  byId("review-start").setAttribute("aria-expanded", "true");
+  byId("review-title").focus();
+}
+
+function applyBoardReview() {
+  if (!reviewRun || state.loading) return;
+  const choices = [...reviewForm.querySelectorAll("select")].map((select) => select.value);
+  const { predictions, expected, mode } = reviewRun;
+  showBoardVerdict(fourRules.applyReview(predictions, choices), expected, mode);
+  byId("review-undo").disabled = !choices.some(Boolean);
 }
 
 function loadAutoModel(version = "v6") {
@@ -324,8 +398,8 @@ async function verify(replace = false) {
       else predictions.push(predictSlot(featureNet, image, region));
       if (revision !== state.revision || check !== state.check) return;
     }
-    const { title, detail, tone, cards } = evaluate(predictions, profile?.expected, { allowForeign: !!automatic });
-    renderResult(title, detail, tone, predictions, cards, profile?.mode);
+    if (custom) reviewRun = { predictions, expected: profile.expected, mode: profile.mode, hasModelResult: true };
+    showBoardVerdict(predictions, profile?.expected, profile?.mode);
   } catch (error) {
     console.error(error);
     if (revision === state.revision && check === state.check) {
@@ -357,6 +431,15 @@ for (const button of exampleButtons) {
 }
 
 if (custom) {
+  byId("review-start").addEventListener("click", openReview);
+  reviewForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    applyBoardReview();
+  });
+  byId("review-undo").addEventListener("click", () => {
+    reviewForm.reset();
+    applyBoardReview();
+  });
   custom.connect({
     loadFeatures: async (image, region) => extractFeatures(await loadModel(), image, region),
     selectBoardSlot: (index) => state.photo && !state.loading
