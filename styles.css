@@ -33,6 +33,7 @@ h1, h2, h3, p { margin: 0; }
 .brand { display: flex; align-items: center; gap: 11px; font-size: 0.9375rem; font-weight: 700; }
 .brand-mark {
   display: grid;
+  flex: none;
   grid-template-columns: repeat(2, 5px);
   gap: 3px;
   place-content: center;
@@ -50,6 +51,7 @@ h1, h2, h3, p { margin: 0; }
 .model-status[data-tone="bad"] { color: var(--rose); }
 .intro { padding: 34px 0 25px; }
 h1 { font-size: clamp(2.3rem, 5vw, 3.5rem); line-height: 1.12; letter-spacing: -.065em; font-weight: 800; }
+.project-title { font-size: clamp(1.8rem, 4vw, 3.5rem); letter-spacing: normal; word-break: keep-all; overflow-wrap: anywhere; }
 .intro p { color: var(--muted); margin-top: 11px; line-height: 1.6; }
 .workspace { display: grid; grid-template-columns: minmax(0, 1.95fr) minmax(310px, 1fr); gap: 17px; }
 .panel { min-width: 0; display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); }
@@ -219,9 +221,16 @@ h1 { font-size: clamp(2.3rem, 5vw, 3.5rem); line-height: 1.12; letter-spacing: -
   .photo-frame { width: min(100%, calc(var(--ratio, 1.33) * min(64vh, 440px))); }
 }
 
+@media (max-width: 560px) {
+  .topbar-inner { flex-wrap: wrap; row-gap: 7px; padding-block: 10px; }
+  .brand { flex-basis: 100%; line-height: 1.35; }
+  .topbar-inner .mode-link { margin-inline: 0 auto; }
+}
+
 @media (max-width: 450px) {
   .shell { width: calc(100% - 24px); }
   .topbar-inner { min-height: 58px; }
+  .project-title { font-size: clamp(1.45rem, 7.3vw, 1.8rem); }
   .panel-heading { padding-inline: 12px; }
   .viewer { margin-inline: 8px; padding: 15px; }
   .photo-footer { padding-inline: 9px; }
