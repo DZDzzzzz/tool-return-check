@@ -11,7 +11,7 @@ const { tools: expected, slots: slotIds, empty, rankPrediction, evaluate, getReg
 const examples = fourExamples;
 const custom = typeof customLayout === "undefined" ? null : customLayout;
 const reviewForm = byId("review-form");
-const state = { photo: null, crop: null, request: 0, revision: 0, check: 0, loading: false, checking: false };
+const state = { photo: null, crop: null, needsAlignment: false, request: 0, revision: 0, check: 0, loading: false, checking: false };
 const inputCanvas = document.createElement("canvas");
 const inputContext = inputCanvas.getContext("2d");
 let modelPromise;
@@ -21,7 +21,7 @@ let reviewRun;
 
 function updateButtons() {
   ui.verify.disabled = !state.photo || state.loading || state.checking;
-  ui.verify.textContent = state.checking ? "正在核验" : "核验工具";
+  ui.verify.textContent = state.checking ? "正在核验" : (state.needsAlignment ? "确认框线并核验" : "核验工具");
   ui.reset.disabled = !state.photo || state.loading;
   ui.viewer.setAttribute("aria-busy", String(state.loading));
   if (reviewForm) byId("review-start").disabled = !state.photo || state.loading;
@@ -86,6 +86,8 @@ function showPhotoError(message) {
 async function setPhoto(src, { exampleName, objectUrl } = {}) {
   const request = ++state.request;
   state.revision++;
+  state.check++;
+  state.checking = false;
   state.loading = true;
   updateButtons();
   showPhotoError("");
@@ -102,13 +104,14 @@ async function setPhoto(src, { exampleName, objectUrl } = {}) {
     const initialCrop = imageCrop(image, example?.crop);
     state.photo = { image, objectUrl: objectUrl ? src : null, initialCrop };
     state.crop = { ...initialCrop };
+    state.needsAlignment = Boolean(custom && initialCrop.detected === false);
     ui.photo.src = src;
     ui.photo.alt = example ? "模拟收纳板照片" : "上传的收纳板照片";
     ui["photo-frame"].style.setProperty("--ratio", image.naturalWidth / image.naturalHeight);
     ui["photo-frame"].hidden = false;
     ui.placeholder.hidden = true;
     ui["photo-kind"].textContent = example ? "模拟示例 · " + example.label : "已上传照片" +
-      (custom ? (initialCrop.detected ? " · 已找到四格框线" : " · 已居中分格，可微调") : "");
+      (custom ? (initialCrop.detected ? " · 已找到四格框线" : " · 已居中分格，请对齐框线") : "");
     for (const button of exampleButtons) {
       button.setAttribute("aria-pressed", String(button.dataset.example === exampleName));
     }
@@ -119,7 +122,10 @@ async function setPhoto(src, { exampleName, objectUrl } = {}) {
     if (objectUrl) URL.revokeObjectURL(src);
     if (request === state.request) {
       showPhotoError("无法读取这张照片，请尝试 JPG、PNG 或 WebP 图片。");
-      if (!state.photo) ui["photo-kind"].textContent = "请选择照片";
+      ui["photo-kind"].textContent = state.photo ? "上一张照片 · 新照片读取失败" : "请选择照片";
+      renderResult("新照片读取失败", state.photo
+        ? "当前显示的是上一张照片。请重新上传，或重新核验上一张照片。"
+        : "请重新上传可读取的照片。", "bad");
     }
     return;
   } finally {
@@ -128,7 +134,7 @@ async function setPhoto(src, { exampleName, objectUrl } = {}) {
       updateButtons();
     }
   }
-  if (exampleName || custom?.getProfile().mode === "model") await verify(true);
+  if (exampleName || (custom?.getProfile().mode === "model" && !state.needsAlignment)) await verify(true);
 }
 
 function useExample(name) {
@@ -368,6 +374,7 @@ async function verify(replace = false) {
     renderResult("请先录入参考样本", "待录入：" + profile.missing.join("、") + "。", "warn");
     return;
   }
+  state.needsAlignment = false;
   const check = ++state.check;
   const revision = state.revision;
   const { image } = state.photo;
@@ -421,9 +428,13 @@ ui["photo-file"].addEventListener("change", (event) => {
 });
 ui.reset.addEventListener("click", () => {
   state.crop = { ...state.photo.initialCrop };
+  state.needsAlignment = state.crop.detected === false;
   state.revision++;
   renderCrop();
-  renderResult("已重置框线", "点击核验工具，检查标准位置。");
+  renderResult("已重置框线", state.needsAlignment
+    ? "请对齐纸边和分隔线，再点击确认框线并核验。"
+    : "点击核验工具，检查标准位置。");
+  updateButtons();
 });
 ui.verify.addEventListener("click", () => void verify());
 for (const button of exampleButtons) {
@@ -452,7 +463,7 @@ if (custom) {
       }
       const reference = custom.getProfile().mode === "reference";
       renderResult("等待核验", reference ? "录入当前四种物品和空格的参考样本，再上传收纳板照片核验。" :
-        "上传后自动分格并核验，框线偏移时可微调后重新核验。");
+        "找到分隔线后自动核验。若无法定位，请手动对齐框线后核验。");
     }
   });
   updateButtons();

@@ -59,15 +59,26 @@ const boardVision = (() => {
       return samples[Math.floor(samples.length / 2)];
     });
     if (Math.min(...paper) < 175 || Math.max(...paper) - Math.min(...paper) > 27) return false;
-    let foreground = 0, count = 0;
-    for (let y = y0; y < y1; y += 2) {
-      for (let x = x0; x < x1; x += 2) {
-        const difference = Math.max(...paper.map((base, c) => Math.abs(base - read(x, y, c))));
-        if (difference > 27) foreground++;
-        count++;
+    // Check the whole crop for connected foreground, including faint or edge-touching objects.
+    const foreground = new Uint8Array(width * height);
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        const i = y * width + x;
+        if (rgba[i * 4 + 3] < 200) return false;
+        const difference = Math.max(
+          Math.abs(paper[0] - read(x, y, 0)),
+          Math.abs(paper[1] - read(x, y, 1)),
+          Math.abs(paper[2] - read(x, y, 2))
+        );
+        if (difference < 12) continue;
+        const left = x > 0 ? foreground[i - 1] : 0;
+        const above = y > 0 ? foreground[i - width] : 0;
+        if (difference >= 28 && (left === 2 || above === 2)) return false;
+        if (left && above && foreground[i - width - 1]) return false;
+        foreground[i] = difference >= 28 ? 2 : 1;
       }
     }
-    return foreground / count < .007;
+    return true;
   }
 
   function makeClassifier(bank, matcher, model) {

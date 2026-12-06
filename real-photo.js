@@ -6,6 +6,7 @@ const preview = get("photo");
 let currentUrl;
 let revision = 0;
 let featurePromise;
+let classifierPromise;
 let previousClassifierPromise;
 
 function setResult(title, detail, tone = "idle") {
@@ -43,15 +44,22 @@ async function loadClassifier(folder) {
   return { model, candidates: itemMatcher.compile(model.labels, model.samples) };
 }
 
-const classifierPromise = loadClassifier(dataFolder).then((classifier) => {
-  const { labels } = classifier.model;
-  get("trained-labels").textContent = "本次训练 " + labels.length + " 种：" + labels.join("、") + "。";
-  return classifier;
-});
-void classifierPromise.catch((error) => {
-  console.error(error);
-  get("trained-labels").textContent = "无法读取训练类别。";
-});
+function getClassifier() {
+  if (!classifierPromise) {
+    classifierPromise = loadClassifier(dataFolder).then((classifier) => {
+      const { labels } = classifier.model;
+      get("trained-labels").textContent = "本次训练 " + labels.length + " 种：" + labels.join("、") + "。";
+      return classifier;
+    }).catch((error) => {
+      classifierPromise = null;
+      get("trained-labels").textContent = "无法读取训练类别。";
+      throw error;
+    });
+  }
+  return classifierPromise;
+}
+
+void getClassifier().catch((error) => console.error(error));
 void json(dataFolder + "summary.json").then(({ train, test, byClass, addedLabels, addedTest, generatedTraining, generatedLabels }) => {
   const generatedNote = generatedTraining
     ? "（其中 " + generatedTraining + " 张为" + generatedLabels.join("、") + "的 AI 生成训练图）"
@@ -147,7 +155,7 @@ get("photo-file").addEventListener("change", async (event) => {
     get("photo-frame").hidden = false;
     get("placeholder").hidden = true;
     const [{ model, candidates }, featureNet] = await Promise.all([
-      classifierPromise, previousFolder ? loadFeatures() : clipVision.load()
+      getClassifier(), previousFolder ? loadFeatures() : clipVision.load()
     ]);
     if (request !== revision) return;
     const canvas = drawPhoto(image);

@@ -11,25 +11,33 @@ const customLayout = (() => {
   let pending = false;
   let workspace = { expected: [...defaults], samples: {} };
 
-  function loadWorkspace() {
+  function loadWorkspace(recoverInvalid = false) {
     const raw = localStorage.getItem(storageKey);
     if (!raw) return { expected: [...defaults], samples: {} };
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed?.expected) || !parsed.samples || parsed.expected.length !== slots.length ||
-        parsed.expected.some((label, index) => typeof label !== "string" ||
-          (label !== "" && parsed.expected.indexOf(label) !== index))) {
-      throw new Error("Invalid saved layout.");
+    let parsed;
+    try {
+      parsed = JSON.parse(raw);
+    } catch (error) {
+      if (!recoverInvalid) throw error;
     }
+    const validLayout = Array.isArray(parsed?.expected) && parsed.expected.length === slots.length &&
+      parsed.expected.every((label, index) => typeof label === "string" &&
+        (label === "" || parsed.expected.indexOf(label) === index));
+    const validSamples = parsed?.samples && typeof parsed.samples === "object" && !Array.isArray(parsed.samples);
+    if (!recoverInvalid && (!validLayout || !validSamples)) throw new Error("Invalid saved layout.");
     const samples = {};
-    for (const label of labels) {
-      const saved = parsed.samples[label];
-      if (Array.isArray(saved) && saved.length <= maxSamples && saved.every(isPacked)) samples[label] = saved;
+    if (validSamples) {
+      for (const label of labels) {
+        const saved = parsed.samples[label];
+        if (Array.isArray(saved) && saved.length <= maxSamples && saved.every(isPacked)) samples[label] = saved;
+      }
     }
-    return { expected: parsed.expected.map((label) => known.has(label) ? label : ""), samples };
+    const expected = validLayout ? parsed.expected.map((label) => known.has(label) ? label : "") : [...defaults];
+    return { expected, samples };
   }
 
   function commit(update) {
-    const latest = loadWorkspace();
+    const latest = loadWorkspace(true);
     update(latest);
     localStorage.setItem(storageKey, JSON.stringify(latest));
     workspace = latest;
@@ -155,7 +163,7 @@ const customLayout = (() => {
       workspace = loadWorkspace();
     } catch (error) {
       console.error(error);
-      showStatus("无法读取已保存的方案，请检查浏览器本地存储。", true);
+      showStatus("无法读取已保存的方案。请重新选择并保存板位。", true);
     }
     for (const [index, id] of slots.entries()) {
       const select = el("layout-" + id);
@@ -182,6 +190,7 @@ const customLayout = (() => {
       try {
         commit((data) => { data.expected = desired; });
         render("新方案已保存。");
+        if (!pending) showStatus("");
       } catch (error) {
         console.error(error);
         el("layout-message").textContent = "方案保存失败，请检查浏览器本地存储。";

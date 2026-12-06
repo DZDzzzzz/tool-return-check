@@ -40,8 +40,9 @@ const fourRules = (() => {
     const moves = [];
     for (let target = 0; target < expected.length; target++) {
       const from = locations[target];
-      if (from < 0 || from === target || reviews[from] || repeated.has(from)) continue;
-      if (locations[from] === target && !reviews[target] && !repeated.has(target)) {
+      if (from < 0 || from === target || reviews[from] || reviews[target] ||
+          repeated.has(from) || repeated.has(target)) continue;
+      if (locations[from] === target) {
         if (target < from) swaps.push([from, target]);
       } else {
         moves.push({ from, target, tool: expected[target] });
