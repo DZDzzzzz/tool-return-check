@@ -340,10 +340,11 @@ function applyBoardReview() {
 
 function loadAutoModel(version = "v6") {
   if (!autoClassifiers.has(version)) {
-    const load = fetch("./real-photo-data-" + version + "/model.json").then((response) => {
+    const data = version === "v6" ? clipVision.loadBank() : fetch("./real-photo-data-" + version + "/model.json").then((response) => {
       if (!response.ok) throw new Error("50-class model could not load.");
       return response.json();
-    }).then((bank) => boardVision.makeClassifier(bank, itemMatcher, realPhotoModel)).catch((error) => {
+    });
+    const load = data.then((bank) => boardVision.makeClassifier(bank, itemMatcher, realPhotoModel)).catch((error) => {
       autoClassifiers.delete(version);
       throw error;
     });
@@ -382,7 +383,9 @@ async function verify(replace = false) {
   state.checking = true;
   updateButtons();
   const usingAuto = profile?.mode === "model";
-  renderResult("正在核验", usingAuto && !autoClassifiers.has("v6") ? "正在加载模型，首次核验需要下载模型文件。" : "正在识别四个格子。");
+  renderResult("正在核验", usingAuto && !clipVision.isReady()
+    ? "正在准备识别模型，首次使用需下载文件。"
+    : "正在准备识别四个格子。");
   try {
     const [automatic, featureNet] = await (usingAuto
       ? Promise.all([loadAutoModel(), clipVision.load()])
@@ -399,7 +402,8 @@ async function verify(replace = false) {
       return;
     }
     const predictions = [];
-    for (const region of regions) {
+    for (const [index, region] of regions.entries()) {
+      ui["summary-detail"].textContent = "正在识别第 " + (index + 1) + " 格，共 " + regions.length + " 格。";
       if (automatic) predictions.push(await predictAutoSlot(automatic, featureNet, image, region));
       else if (profile) predictions.push(custom.classify(extractFeatures(featureNet, image, region), profile.candidates));
       else predictions.push(predictSlot(featureNet, image, region));

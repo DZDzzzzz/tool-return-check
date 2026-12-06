@@ -34,7 +34,7 @@ if (previousFolder) {
   versionLink.textContent = "返回最新扩训模型";
 }
 async function loadClassifier(folder) {
-  const model = await json(folder + "model.json");
+  const model = folder === "./real-photo-data-v6/" ? await clipVision.loadBank() : await json(folder + "model.json");
   if (model.version !== 1 || model.dimensions !== 1280 || model.labels.length < 3) throw new Error("Invalid photo model.");
   const weights = model.type === "kernel" ? model.kernel.weights : model.weights;
   const rows = model.type === "kernel"
@@ -144,7 +144,9 @@ get("photo-file").addEventListener("change", async (event) => {
   const url = URL.createObjectURL(file);
   const image = new Image();
   image.src = url;
-  setResult("正在识别", previousFolder ? "读取照片和识别模型。" : "首次识别需要下载模型文件。");
+  setResult("正在识别", previousFolder || clipVision.isReady()
+    ? "正在读取照片。"
+    : "正在准备识别模型，首次使用需下载文件。");
   try {
     await image.decode();
     if (request !== revision) return;
@@ -158,6 +160,7 @@ get("photo-file").addEventListener("change", async (event) => {
       getClassifier(), previousFolder ? loadFeatures() : clipVision.load()
     ]);
     if (request !== revision) return;
+    setResult("正在识别", "正在提取图片特征。");
     const canvas = drawPhoto(image);
     const vector = previousFolder ? extractPrevious(featureNet, canvas) :
       await featureNet(canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height).data);
